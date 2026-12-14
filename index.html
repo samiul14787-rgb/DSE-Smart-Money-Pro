@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071522"><title>DSE Smart Money Pro</title>
+<style>
+:root{--bg:#071522;--panel:#102435;--panel2:#132d40;--line:#244255;--txt:#e8f1f7;--muted:#9db2c2;--green:#2bd39a;--red:#ff6878;--yellow:#f4c45e;--blue:#62b8ff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#071522,#0b1d2b 55%,#10283a);color:var(--txt);font:15px system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{padding:20px max(16px,calc((100% - 1200px)/2));border-bottom:1px solid var(--line);background:#081927eF;position:sticky;top:0;z-index:5}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:0 0 12px}.sub,.muted{color:var(--muted);font-size:12px}
+main{max-width:1200px;margin:auto;padding:16px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:12px;min-width:0}.metric{font-size:24px;font-weight:750;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}button,select,input{background:#0a1b29;color:var(--txt);border:1px solid #35536a;border-radius:9px;padding:10px;font:inherit}button{cursor:pointer;background:#15527a;border-color:#2678a8;font-weight:650}button:disabled{opacity:.5;cursor:wait}.secondary{background:#173144}input{min-width:130px}.status{padding:10px;border-radius:9px;background:#0b1c2a;border:1px solid var(--line);margin:10px 0;font-size:13px}
+table{width:100%;border-collapse:collapse;min-width:680px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:13px;white-space:nowrap}th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel)}
+.tablewrap{overflow:auto;max-height:560px}.pill{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}.buy{background:#124a3c;color:#66f0bd}.watch{background:#59451b;color:#ffdc86}.sell{background:#572632;color:#ff9aa5}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}.chartbox{height:270px;width:100%}canvas{width:100%;height:100%}.bar{height:7px;background:#203a4c;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;background:var(--green)}
+small{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#302a1c;border-radius:7px;font-size:12px;line-height:1.55}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}header{position:static}h1{font-size:19px}.metric{font-size:21px}main{padding:10px}.card{padding:11px}}
+</style></head>
+<body>
+<header><h1>📈 DSE Smart Money Pro</h1><div class="sub">Daily & Weekly Swing Scanner · 5–10 দিনের পরিকল্পনা · Android / Windows / Chrome</div></header>
+<main>
+<div class="notice"><b>ডেটা সতর্কতা:</b> এই সংস্করণ StockChartBD-এর প্রকাশিত Daily OHLCV API ব্যবহার করে। এটি DSE-এর অফিসিয়াল লাইভ ফিড নয়। প্রকাশিত API-তে প্রতি IP-তে ঘণ্টায় ১২০টি request সীমা; একটি শেয়ারের ইতিহাসে একটি request লাগে, তাই নিরাপদে এক ঘণ্টায় প্রায় ১০০টি শেয়ার স্ক্যান করা যায়। ৪০০+ শেয়ার একসঙ্গে/প্রতি মিনিটে স্ক্যান বা নিশ্চিত লাইভ সিগন্যাল এই HTML একা দিতে পারে না। প্রতিটি সিগন্যাল শিক্ষামূলক নিয়মভিত্তিক, লাভের নিশ্চয়তা নয়।</div>
+<div class="grid">
+ <div class="card"><div class="muted">কোম্পানি তালিকা</div><div class="metric" id="universe">—</div><small>API থেকে পাওয়া</small></div>
+ <div class="card"><div class="muted">এই ব্যাচে স্ক্যান</div><div class="metric" id="scanned">0</div><small id="batchlabel">ব্যাচ ১</small></div>
+ <div class="card"><div class="muted">BUY candidate</div><div class="metric green" id="buys">0</div><small>সব শর্ত মিললে</small></div>
+ <div class="card"><div class="muted">SELL / Distribution</div><div class="metric red" id="sells">0</div><small>Exit সতর্কতা</small></div>
+</div>
+<section class="card">
+ <h2>স্ক্যান কন্ট্রোল</h2>
+ <div class="controls">
+  <button id="load">ডেটা লোড + স্ক্যান</button>
+  <button class="secondary" id="next">পরের ১০০ শেয়ার</button>
+  <button class="secondary" id="refresh">আজকের ডেটা রিফ্রেশ</button>
+  <input id="search" placeholder="Symbol খুঁজুন (যেমন GP)">
+  <select id="filter"><option value="ALL">সব Signal</option><option>BUY</option><option>WATCH</option><option>SELL</option></select>
+ </div>
+ <div class="status" id="status">প্রস্তুত। প্রথমে “ডেটা লোড + স্ক্যান” চাপুন। ইন্টারনেট সংযোগ প্রয়োজন।</div>
+ <div class="muted" id="updated">ডেটা আপডেট: —</div>
+</section>
+<div class="two">
+ <section class="card"><h2>স্ক্যান ফলাফল (Score 0–100)</h2><div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Close</th><th>Score</th><th>Signal</th><th>RSI D/W</th><th>MFI D/W</th><th>RVOL</th><th>Entry zone</th><th>Stop</th><th>Target</th></tr></thead><tbody id="rows"><tr><td colspan="10">এখনো ডেটা লোড হয়নি</td></tr></tbody></table></div></section>
+ <section class="card"><h2>নির্বাচিত শেয়ারের চার্ট</h2><div class="muted" id="chartname">কোনো শেয়ার নির্বাচন করা হয়নি</div><div class="chartbox"><canvas id="chart" width="700" height="270"></canvas></div><div id="details" class="muted">টেবিল থেকে একটি Symbol নির্বাচন করুন।</div></section>
+</div>
+<section class="card"><h2>Signal কীভাবে তৈরি হয়</h2>
+ <div class="grid">
+  <div><b>Trend & Momentum</b><p class="muted">Daily + Weekly RSI(14), EMA20/50, MACD histogram</p></div>
+  <div><b>Money Flow</b><p class="muted">Daily + Weekly MFI(14), RVOL বনাম ২০ দিনের গড়</p></div>
+  <div><b>Wyckoff / VSA proxy</b><p class="muted">Spring/Upthrust, volume expansion, wide spread ও close location—শুধু OHLCV থেকে আনুমানিক</p></div>
+  <div><b>Risk</b><p class="muted">ATR(14), ২০ দিনের support/resistance, ATR-based stop ও target</p></div>
+ </div>
+ <small>Weekly indicator দৈনিক candle থেকে সপ্তাহভিত্তিক OHLCV aggregate করে গণনা করা হয়। Wyckoff Phase A–E নির্ভুলভাবে শনাক্ত করতে market structure ও context লাগে; এখানে Phase label নিশ্চিত দাবি করা হয় না।</small>
+</section>
+<section class="card"><h2>ব্যবহার ও সীমাবদ্ধতা</h2><ol class="muted"><li>ইন্টারনেট চালু রেখে “ডেটা লোড + স্ক্যান” চাপুন। প্রথমবার কোম্পানি তালিকা লোড হবে।</li><li>API-এর request সীমা মানতে একবারে ১০০টি শেয়ারের ইতিহাস আনা হয়। পরের ব্যাচ স্ক্যান করতে API rate limit reset হওয়ার পর “পরের ১০০ শেয়ার” চাপুন (সর্বোচ্চ ১২০ request/ঘণ্টা; প্রথম ব্যাচের পর একই ঘণ্টায় পরের ব্যাচ ব্যর্থ হতে পারে)।</li><li>ডেটা/ইন্টারনেট ব্যর্থ হলে আগের cached ফলাফলকে বর্তমান বলে দেখানো হবে না।</li><li>এই ফাইল নিজে নিজে সার্ভারে ২৪/৭ চলে না; Chrome বন্ধ থাকলে refresh হয় না।</li></ol>
+ <small>ডেটা উৎস: StockChartBD Public API · attribution: DSE Intelligence / dsebd.org · API শর্ত ও সীমা: stockchartbd.com/developers.php</small>
+</section>
+</main>
+<script>
+const API='https://www.stockchartbd.com/api/v1.php';
+const $=id=>document.getElementById(id);
+let companies=[],results=[],batch=0,selected=null;
+const num=(...v)=>{for(const x of v){const n=Number(x);if(Number.isFinite(n))return n}return NaN};
+function arrFrom(x){if(Array.isArray(x))return x; if(x&&typeof x==='object'){for(const k of ['companies','data','history','prices','results','rows'])if(Array.isArray(x[k]))return x[k];}return []}
+function normCompany(x){if(typeof x==='string')return {symbol:x};return {symbol:x.symbol||x.code||x.trading_code||x['TRADING CODE']||x.tradingCode||'',name:x.name||x.company_name||x['Company Name']||''}}
+function normBars(x){return arrFrom(x).map(r=>({date:r.date||r.trade_date||r.trading_date||r.DT,open:num(r.open,r.open_price,r.OPENP),high:num(r.high,r.high_price,r.HIGH),low:num(r.low,r.low_price,r.LOW),close:num(r.close,r.close_price,r.CLOSEP,r.ltp,r.LTP),volume:num(r.volume,r.total_volume,r.VOLUME)})).filter(r=>r.date&&[r.open,r.high,r.low,r.close,r.volume].every(Number.isFinite)).sort((a,b)=>new Date(a.date)-new Date(b.date))}
+async function getJSON(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return res.json()}
+function avg(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN}
+function ema(a,p){let out=[],k=2/(p+1),v=a[0];for(let i=0;i<a.length;i++){v=i===0?a[i]:a[i]*k+v*(1-k);out.push(v)}return out}
+function rsi(a,p=14){if(a.length<p+1)return NaN;let g=0,l=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];g+=Math.max(d,0);l+=Math.max(-d,0)}g/=p;l/=p;for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p}return l===0?100:100-100/(1+g/l)}
+function mfi(b,p=14){if(b.length<p+1)return NaN;let pos=0,neg=0;for(let i=b.length-p;i<b.length;i++){let t=(b[i].high+b[i].low+b[i].close)/3,pt=(b[i-1].high+b[i-1].low+b[i-1].close)/3,m=t*b[i].volume;if(t>pt)pos+=m;else if(t<pt)neg+=m}return neg===0?100:100-100/(1+pos/neg)}
+function atr(b,p=14){if(b.length<p+1)return NaN;let tr=[];for(let i=1;i<b.length;i++)tr.push(Math.max(b[i].high-b[i].low,Math.abs(b[i].high-b[i-1].close),Math.abs(b[i].low-b[i-1].close)));return avg(tr.slice(-p))}
+function weekly(b){let map={};for(const x of b){let d=new Date(x.date),day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);let k=d.toISOString().slice(0,10);if(!map[k])map[k]={date:k,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume};else{map[k].high=Math.max(map[k].high,x.high);map[k].low=Math.min(map[k].low,x.low);map[k].close=x.close;map[k].volume+=x.volume}}return Object.values(map)}
+function analyze(symbol,b){if(b.length<35)return null;let c=b.map(x=>x.close),v=b.map(x=>x.volume),w=weekly(b),wc=w.map(x=>x.close);if(w.length<16)return null;
+ let rd=rsi(c),rw=rsi(wc),md=mfi(b),mw=mfi(w),e20=ema(c,20).at(-1),e50=ema(c,50).at(-1),e12=ema(c,12),e26=ema(c,26),mac=ema(e12.map((x,i)=>x-e26[i]),9),hist=(e12.at(-1)-e26.at(-1))-mac.at(-1),rv=v.at(-1)/avg(v.slice(-21,-1)),a=atr(b),last=b.at(-1),support=Math.min(...b.slice(-20).map(x=>x.low)),resist=Math.max(...b.slice(-20).map(x=>x.high));
+ let prior=b.slice(-21,-1),priorSupport=Math.min(...prior.map(x=>x.low)),priorResist=Math.max(...prior.map(x=>x.high)),spread=last.high-last.low,clv=spread?(last.close-last.low)/spread:.5,volBase=avg(v.slice(-21,-1)),spring=last.low<priorSupport&&last.close>priorSupport&&last.close>last.open&&last.volume>volBase,upthrust=last.high>=priorResist*.995&&last.close<last.open&&clv<.4&&last.volume>volBase;
+ support=priorSupport;resist=priorResist;
+ let score=0;score+=rd>=50?12:0;score+=rw>=50?12:0;score+=md>=50?10:0;score+=mw>=50?10:0;score+=last.close>e20?10:0;score+=e20>e50?8:0;score+=hist>0?8:0;score+=rv>=1.5?12:rv>=1.1?6:0;score+=spring?10:0;score+=clv>.65&&rv>1?5:0;score+=last.close>support+a*.5?3:0;
+ let sell=(upthrust|| (rd<45&&md<40&&hist<0&&last.close<e20)),buy=score>=75&&rd>=50&&rw>=50&&md>=50&&mw>=50&&rv>=1.5&&hist>0&&last.close>e20;
+ let signal=sell?'SELL':buy?'BUY':'WATCH',entry=last.close,stop=Math.max(support,last.close-1.5*a),target=last.close+2*(last.close-stop);
+ return {symbol,bars:b,close:last.close,score,signal,rd,rw,md,mw,rv,a,support,resist,entry,stop,target,hist,spring,upthrust,date:last.date,phase:spring?'Spring candidate':upthrust?'Upthrust / distribution':(e20>e50?'Markup bias':'Unconfirmed')}}
+async function scanBatch(){if(!companies.length)throw Error('কোম্পানি তালিকা আগে লোড করুন');let start=batch*100,list=companies.slice(start,start+100);if(!list.length){batch=0;start=0;list=companies.slice(0,100)}$('status').textContent=`${start+1}–${start+list.length} নম্বর শেয়ার স্ক্যান হচ্ছে… API request সীমা মেনে একটির পর একটি ডেটা আনা হচ্ছে।`;let out=[],errors=0;
+ for(let i=0;i<list.length;i++){let s=list[i].symbol;try{let raw=await getJSON(`${API}?endpoint=history&symbol=${encodeURIComponent(s)}&limit=120`),bars=normBars(raw),a=analyze(s,bars);if(a)out.push(a)}catch(e){errors++} $('status').textContent=`স্ক্যান চলছে: ${i+1}/${list.length} · সফল ${out.length} · ব্যর্থ ${errors}`;}
+ results=out.sort((a,b)=>b.score-a.score);$('scanned').textContent=out.length;$('batchlabel').textContent=`ব্যাচ ${batch+1} · মোট ${companies.length}`;$('buys').textContent=out.filter(x=>x.signal==='BUY').length;$('sells').textContent=out.filter(x=>x.signal==='SELL').length;
+ $('updated').textContent='সর্বশেষ ডেটা: '+new Date().toLocaleString('bn-BD')+' · প্রতিটি শেয়ারের সর্বশেষ candle date ফলাফলে দেখুন';render();$('status').textContent=`সম্পন্ন। ${out.length}টি শেয়ারের ডেটা বিশ্লেষণ হয়েছে; ${errors}টি অনুরোধ ব্যর্থ। ${companies.length}টির সম্পূর্ণ বাজার স্ক্যান করতে পরবর্তী ব্যাচ চালান।`;
+ try{localStorage.setItem('dse_smart_cache',JSON.stringify({at:Date.now(),batch,results:results.map(({bars,...x})=>x)}))}catch(e){}
+}
+function render(){let q=$('search').value.trim().toUpperCase(),f=$('filter').value,rs=results.filter(x=>(!q||x.symbol.includes(q))&&(f==='ALL'||x.signal===f));$('rows').innerHTML=rs.map(x=>`<tr data-s="${x.symbol}"><td><b>${x.symbol}</b><br><small>${x.date}</small></td><td>${x.close.toFixed(2)}</td><td><b>${x.score}</b><div class="bar"><i style="width:${x.score}%"></i></div></td><td><span class="pill ${x.signal.toLowerCase()}">${x.signal}</span></td><td>${x.rd.toFixed(1)} / ${x.rw.toFixed(1)}</td><td>${x.md.toFixed(1)} / ${x.mw.toFixed(1)}</td><td>${x.rv.toFixed(2)}x</td><td>${x.entry.toFixed(2)}</td><td>${x.stop.toFixed(2)}</td><td>${x.target.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="10">এই ফিল্টারে কোনো ফল নেই</td></tr>';
+ document.querySelectorAll('#rows tr[data-s]').forEach(tr=>tr.onclick=()=>show(results.find(x=>x.symbol===tr.dataset.s)))}
+function show(x){selected=x;$('chartname').textContent=x.symbol+' · '+x.signal+' · Score '+x.score;let b=x.bars.slice(-45),cv=$('chart'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);let lo=Math.min(...b.map(z=>z.low)),hi=Math.max(...b.map(z=>z.high)),pad=18,ys=y=>H-pad-(y-lo)/(hi-lo||1)*(H-2*pad),step=(W-30)/b.length;ctx.strokeStyle='#345064';ctx.lineWidth=1;for(let j=0;j<5;j++){let y=pad+j*(H-2*pad)/4;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}b.forEach((z,i)=>{let xx=15+i*step+step/2,up=z.close>=z.open;ctx.strokeStyle=up?'#2bd39a':'#ff6878';ctx.fillStyle=ctx.strokeStyle;ctx.beginPath();ctx.moveTo(xx,ys(z.high));ctx.lineTo(xx,ys(z.low));ctx.stroke();let y1=ys(Math.max(z.open,z.close)),y2=ys(Math.min(z.open,z.close));ctx.fillRect(xx-step*.28,y1,step*.56,Math.max(2,y2-y1))});$('details').innerHTML=`<b>RSI D/W:</b> ${x.rd.toFixed(1)} / ${x.rw.toFixed(1)} · <b>MFI D/W:</b> ${x.md.toFixed(1)} / ${x.mw.toFixed(1)}<br><b>RVOL:</b> ${x.rv.toFixed(2)}x · <b>ATR:</b> ${x.a.toFixed(2)} · <b>Support:</b> ${x.support.toFixed(2)} · <b>Resistance:</b> ${x.resist.toFixed(2)}<br><b>Wyckoff/VSA proxy:</b> ${x.phase} · <b>MACD hist:</b> ${x.hist.toFixed(3)}<br><b>Entry:</b> ${x.entry.toFixed(2)} · <b>Stop:</b> ${x.stop.toFixed(2)} · <b>Target:</b> ${x.target.toFixed(2)}<br><small>এগুলো নিয়মভিত্তিক আনুমানিক স্তর; ট্রেডের আগে ব্রোকার/DSE quote যাচাই করুন।</small>`}
+$('load').onclick=async()=>{busy(true);try{if(!companies.length){let data=await getJSON(`${API}?endpoint=companies`);companies=arrFrom(data).map(normCompany).filter(x=>x.symbol);$('universe').textContent=companies.length;if(!companies.length)throw Error('API থেকে কোম্পানি তালিকা পড়া যায়নি; API schema পরিবর্তিত হতে পারে।')}batch=0;await scanBatch()}catch(e){$('status').textContent='সমস্যা: '+e.message+'. API/CORS/ইন্টারনেট পরীক্ষা করুন।'}finally{busy(false)}};
+$('next').onclick=async()=>{busy(true);try{batch++;await scanBatch()}catch(e){$('status').textContent='সমস্যা: '+e.message}finally{busy(false)}};
+$('refresh').onclick=async()=>{if(!companies.length){$('load').click();return}batch=0;results=[];await $('load').click()};
+function busy(v){$('load').disabled=v;$('next').disabled=v;$('refresh').disabled=v}
+$('search').oninput=render;$('filter').onchange=render;
+try{let c=JSON.parse(localStorage.getItem('dse_smart_cache')||'null');if(c){$('status').textContent='আগের session-এর cached ফল আছে; এগুলো লাইভ নয়। নতুন ডেটার জন্য স্ক্যান চালান।';$('updated').textContent='শেষ cache: '+new Date(c.at).toLocaleString('bn-BD')}}catch(e){}
+</script></body></html>

@@ -1,0 +1,20 @@
+# DSE Smart Money Pro
+
+বাংলা responsive browser dashboard for screening DSE shares using StockChartBD daily OHLCV history.
+
+## GitHub Pages deployment
+1. Upload all files in this folder to the root of `samiul14787-rgb/DSE-Smart-Money-Pro`.
+2. In GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, select **GitHub Actions** if it is not already selected.
+4. Push to the `main` branch. The workflow publishes the static dashboard.
+
+## Data and limitations
+- The dashboard requests the StockChartBD public API from the visitor's browser. It is not a server-side daily batch scanner.
+- The dashboard's current scanner reads daily historical OHLCV, not one-minute/intraday quotes.
+- The API's documented rate limit is 120 requests per hour per IP. Scan in batches; the dashboard includes batch controls.
+- StockChartBD API availability, CORS policy, schema and data quality are outside this project's control. If the API changes or blocks browser requests, scanning may fail.
+- Wyckoff/VSA labels are OHLCV-based heuristics, not confirmed institutional order-flow data.
+- Signals are screening indicators, not investment advice or guaranteed trade calls. Verify prices and liquidity before placing orders.
+- No API keys or secrets are needed in this static Pages version. Do not commit private credentials.
+
+Data source attribution: StockChartBD Public API; DSE Intelligence / dsebd.org.
