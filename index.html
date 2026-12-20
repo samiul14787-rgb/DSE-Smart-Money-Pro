@@ -53,23 +53,21 @@ small{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:10p
 </section>
 <section class="card"><h2>DSEX Market Technical Analysis</h2>
  <div class="featuregrid">
-  <div class="featurebox"><b>Index Trend</b><div class="pending">DSEX index symbol ও নির্ভরযোগ্য index OHLCV endpoint সংযুক্ত হয়নি।</div></div>
-  <div class="featurebox"><b>Support / Resistance</b><div class="pending">DSEX historical index data পাওয়া গেলে S1/S2 ও R1/R2 গণনা হবে।</div></div>
- </div>
- <p class="muted">DSEX ডেটা ছাড়া Bullish/Bearish অবস্থা অনুমান করে দেখানো হবে না।</p>
+  <div class="featurebox"><b>Index Trend / সর্বশেষ Market Snapshot</b><div id="dsextrend" class="muted">Market API থেকে ডেটা আনা হচ্ছে…</div></div>
+  <div class="featurebox"><b>Support / Resistance</b><div id="dsexsr" class="muted">DSEX-এর ঐতিহাসিক index candle API endpoint প্রকাশিত না থাকলে S1/S2 ও R1/R2 দেখানো হবে না।</div></div>
+ </div><div class="status" id="dsexstatus">Market endpoint-এর সর্বশেষ প্রকাশিত তথ্য দেখানো হবে।</div>
 </section>
 <section class="card"><h2>Sector Money Flow & Technical Ranking</h2>
- <div class="status"><b>Sector feed প্রয়োজন:</b> প্রতিটি কোম্পানির নির্ভরযোগ্য sector mapping এবং sector/index বা constituent OHLCV দরকার। এগুলো যুক্ত না হওয়া পর্যন্ত কোনো Sector Leader বা Money Flow ranking দেখানো হবে না।</div>
- <div class="featuregrid">
-  <div class="featurebox"><b>Sector Strength</b><div class="muted">Sector return বনাম DSEX, RSI, EMA20/50, advance/decline breadth।</div></div>
-  <div class="featurebox"><b>Estimated Money Flow</b><div class="muted">Turnover, CMF/OBV ও price-volume behaviour দিয়ে estimate; net institutional inflow হিসেবে দাবি নয়।</div></div>
- </div>
+ <div class="status" id="sectorstatus">Companies/Sectors API এবং ইতিমধ্যে স্ক্যান করা শেয়ারের ডেটা থেকে Sector summary তৈরি হবে।</div>
+ <div id="sectortable" class="tablewrap muted">এখনো Sector ডেটা নেই। প্রথম ব্যাচ স্ক্যান করুন।</div>
+ <p class="muted">Money Flow এখানে constituent শেয়ারের price/volume ভিত্তিক estimate; প্রকৃত institutional net inflow নয়। সব ৪১৩টি শেয়ার স্ক্যান শেষ না হওয়া পর্যন্ত ranking আংশিক থাকবে।</p>
 </section>
 <section class="card"><h2>Company Holding & News Intelligence</h2>
  <div class="featuregrid">
-  <div class="featurebox"><b>Shareholding</b><div class="pending">Sponsor/Director, Institution, Foreign ও Public holding-এর প্রকাশিত রিপোর্ট/তারিখের data feed সংযুক্ত হয়নি।</div></div>
-  <div class="featurebox"><b>Company News / PSI</b><div class="pending">DSE/company announcement feed সংযুক্ত হয়নি। উৎস ও প্রকাশের তারিখ ছাড়া News বা sentiment তৈরি করা হবে না।</div></div>
+  <div class="featurebox"><b>Shareholding</b><div id="holdingstatus" class="muted">এই Public API-এর প্রকাশিত endpoint তালিকায় shareholding breakdown-এর নির্দিষ্ট JSON endpoint নেই। তাই Sponsor/Director/Institution/Foreign/Public শতাংশ বানিয়ে দেখানো হবে না।</div></div>
+  <div class="featurebox"><b>Company News / PSI</b><div id="newsstatus" class="muted">কোম্পানি অনুযায়ী যাচাইযোগ্য news/PSI API endpoint সংযুক্ত না হওয়া পর্যন্ত এখানে live news দেখানো হবে না।</div></div>
  </div>
+ <div class="muted">প্রকাশিত তথ্যের নির্দিষ্ট source/API পাওয়া গেলে প্রকাশের তারিখ ও মূল লিংকসহ যুক্ত করা যাবে।</div>
 </section>
 <section class="card"><h2>Signal কীভাবে তৈরি হয়</h2>
  <div class="grid">
@@ -80,17 +78,17 @@ small{color:var(--muted)}.notice{border-left:3px solid var(--yellow);padding:10p
  </div>
  <small>Weekly indicator দৈনিক candle থেকে সপ্তাহভিত্তিক OHLCV aggregate করে গণনা করা হয়। Wyckoff Phase A–E নির্ভুলভাবে শনাক্ত করতে market structure ও context লাগে; এখানে Phase label নিশ্চিত দাবি করা হয় না।</small>
 </section>
-<section class="card"><h2>ব্যবহার ও সীমাবদ্ধতা</h2><ol class="muted"><li>ইন্টারনেট চালু রেখে “ডেটা লোড + স্ক্যান” চাপুন। প্রথমবার কোম্পানি তালিকা লোড হবে।</li><li>API-এর request সীমা মানতে একবারে ১০০টি শেয়ারের ইতিহাস আনা হয়। পরের ব্যাচ স্ক্যান করতে API rate limit reset হওয়ার পর “পরের ১০০ শেয়ার” চাপুন (সর্বোচ্চ ১২০ request/ঘণ্টা; প্রথম ব্যাচের পর একই ঘণ্টায় পরের ব্যাচ ব্যর্থ হতে পারে)।</li><li>ডেটা/ইন্টারনেট ব্যর্থ হলে আগের cached ফলাফলকে বর্তমান বলে দেখানো হবে না।</li><li>এই ফাইল নিজে নিজে সার্ভারে ২৪/৭ চলে না; Chrome বন্ধ থাকলে refresh হয় না।</li></ol>
+<section class="card"><h2>ব্যবহার ও সীমাবদ্ধতা</h2><ol class="muted"><li>ইন্টারনেট চালু রেখে “ডেটা লোড + স্ক্যান” চাপুন। প্রথমবার কোম্পানি তালিকা লোড হবে।</li><li>API-এর request সীমা মানতে একবারে ১০০টি শেয়ারের ইতিহাস আনা হয়। পরের ব্যাচ স্ক্যান করতে API rate limit reset হওয়ার পর “পরের ১০০ শেয়ার” চাপুন (সর্বোচ্চ ১২০ request/ঘণ্টা; প্রথম ব্যাচের পর একই ঘণ্টায় পরের ব্যাচ ব্যর্থ হতে পারে)।</li><li>ডেটা/ইন্টারনেট ব্যর্থ হলে আগের cached ফলাফলকে বর্তমান বলে দেখানো হবে না।</li><li>Market ও Sector snapshot/scan-এ পাওয়া ডেটা অনুরোধের সময় আনা হয়। Chrome বন্ধ থাকলে এই static page নিজে থেকে background refresh করে না।</li></ol>
  <small>ডেটা উৎস: StockChartBD Public API · attribution: DSE Intelligence / dsebd.org · API শর্ত ও সীমা: stockchartbd.com/developers.php</small>
 </section>
 </main>
 <script>
 const API='https://www.stockchartbd.com/api/v1.php';
 const $=id=>document.getElementById(id);
-let companies=[],results=[],batch=0,selected=null;
+let companies=[],results=[],allResults=[],batch=0,selected=null;
 const num=(...v)=>{for(const x of v){const n=Number(x);if(Number.isFinite(n))return n}return NaN};
 function arrFrom(x){if(Array.isArray(x))return x; if(x&&typeof x==='object'){for(const k of ['companies','data','history','prices','results','rows'])if(Array.isArray(x[k]))return x[k];}return []}
-function normCompany(x){if(typeof x==='string')return {symbol:x};return {symbol:x.symbol||x.code||x.trading_code||x['TRADING CODE']||x.tradingCode||'',name:x.name||x.company_name||x['Company Name']||''}}
+function normCompany(x){if(typeof x==='string')return {symbol:x,sector:'Unknown'};return {symbol:x.symbol||x.code||x.trading_code||x['TRADING CODE']||x.tradingCode||'',name:x.name||x.company_name||x['Company Name']||'',sector:x.sector||x.sector_name||x.industry||x.category||'Unknown'}}
 function normBars(x){return arrFrom(x).map(r=>({date:r.date||r.trade_date||r.trading_date||r.DT,open:num(r.open,r.open_price,r.OPENP),high:num(r.high,r.high_price,r.HIGH),low:num(r.low,r.low_price,r.LOW),close:num(r.close,r.close_price,r.CLOSEP,r.ltp,r.LTP),volume:num(r.volume,r.total_volume,r.VOLUME)})).filter(r=>r.date&&[r.open,r.high,r.low,r.close,r.volume].every(Number.isFinite)).sort((a,b)=>new Date(a.date)-new Date(b.date))}
 async function getJSON(url){const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);return res.json()}
 function avg(a){return a.length?a.reduce((s,x)=>s+x,0)/a.length:NaN}
@@ -99,7 +97,7 @@ function rsi(a,p=14){if(a.length<p+1)return NaN;let g=0,l=0;for(let i=1;i<=p;i++
 function mfi(b,p=14){if(b.length<p+1)return NaN;let pos=0,neg=0;for(let i=b.length-p;i<b.length;i++){let t=(b[i].high+b[i].low+b[i].close)/3,pt=(b[i-1].high+b[i-1].low+b[i-1].close)/3,m=t*b[i].volume;if(t>pt)pos+=m;else if(t<pt)neg+=m}return neg===0?100:100-100/(1+pos/neg)}
 function atr(b,p=14){if(b.length<p+1)return NaN;let tr=[];for(let i=1;i<b.length;i++)tr.push(Math.max(b[i].high-b[i].low,Math.abs(b[i].high-b[i-1].close),Math.abs(b[i].low-b[i-1].close)));return avg(tr.slice(-p))}
 function weekly(b){let map={};for(const x of b){let d=new Date(x.date),day=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-day);let k=d.toISOString().slice(0,10);if(!map[k])map[k]={date:k,open:x.open,high:x.high,low:x.low,close:x.close,volume:x.volume};else{map[k].high=Math.max(map[k].high,x.high);map[k].low=Math.min(map[k].low,x.low);map[k].close=x.close;map[k].volume+=x.volume}}return Object.values(map)}
-function analyze(symbol,b){if(b.length<35)return null;let c=b.map(x=>x.close),v=b.map(x=>x.volume),w=weekly(b),wc=w.map(x=>x.close);if(w.length<16)return null;
+function analyze(symbol,b,sector="Unknown"){if(b.length<35)return null;let c=b.map(x=>x.close),v=b.map(x=>x.volume),w=weekly(b),wc=w.map(x=>x.close);if(w.length<16)return null;
  let rd=rsi(c),rw=rsi(wc),md=mfi(b),mw=mfi(w),e20s=ema(c,20),e50s=ema(c,50),e20=e20s.at(-1),e50=e50s.at(-1),e20prev=e20s.at(-2),e50prev=e50s.at(-2),we20=wc.length>=20?ema(wc,20).at(-1):NaN,we50=wc.length>=50?ema(wc,50).at(-1):NaN,e12=ema(c,12),e26=ema(c,26),mac=ema(e12.map((x,i)=>x-e26[i]),9),hist=(e12.at(-1)-e26.at(-1))-mac.at(-1),rv=v.at(-1)/avg(v.slice(-21,-1)),a=atr(b),last=b.at(-1),support=Math.min(...b.slice(-20).map(x=>x.low)),resist=Math.max(...b.slice(-20).map(x=>x.high));
  let prior=b.slice(-21,-1),priorSupport=Math.min(...prior.map(x=>x.low)),priorResist=Math.max(...prior.map(x=>x.high)),spread=last.high-last.low,clv=spread?(last.close-last.low)/spread:.5,volBase=avg(v.slice(-21,-1)),spring=last.low<priorSupport&&last.close>priorSupport&&last.close>last.open&&last.volume>volBase,upthrust=last.high>=priorResist*.995&&last.close<last.open&&clv<.4&&last.volume>volBase;
  support=priorSupport;resist=priorResist;
@@ -107,13 +105,13 @@ function analyze(symbol,b){if(b.length<35)return null;let c=b.map(x=>x.close),v=
  let sell=(upthrust|| (rd<45&&md<40&&hist<0&&last.close<e20)),buy=score>=75&&rd>=50&&rw>=50&&md>=50&&mw>=50&&rv>=1.5&&hist>0&&last.close>e20;
  let signal=sell?'SELL':buy?'BUY':'WATCH',entry=last.close,stop=Math.max(support,last.close-1.5*a),target=last.close+2*(last.close-stop);
  let stable=Number.isFinite(e50)&&last.close>=e50*.95&&last.close<=e50*1.05&&e20>e50&&rd>=50&&rw>=50&&md>=50&&mw>=50&&rv>=.8;
-  return {symbol,bars:b,close:last.close,score,signal,rd,rw,md,mw,rv,a,support,resist,entry,stop,target,hist,spring,upthrust,e20,e50,e20prev,e50prev,we20,we50,stable,date:last.date,phase:spring?'Spring candidate':upthrust?'Upthrust / distribution':(e20>e50?'Markup bias':'Unconfirmed')}}
+  return {symbol,sector,bars:b,close:last.close,changePct:b.length>1?(last.close/b.at(-2).close-1)*100:0,turnover:last.close*last.volume,volume:last.volume,score,signal,rd,rw,md,mw,rv,a,support,resist,entry,stop,target,hist,spring,upthrust,e20,e50,e20prev,e50prev,we20,we50,stable,date:last.date,phase:spring?'Spring candidate':upthrust?'Upthrust / distribution':(e20>e50?'Markup bias':'Unconfirmed')}}
 async function scanBatch(){if(!companies.length)throw Error('কোম্পানি তালিকা আগে লোড করুন');let start=batch*100,list=companies.slice(start,start+100);if(!list.length){batch=0;start=0;list=companies.slice(0,100)}$('status').textContent=`${start+1}–${start+list.length} নম্বর শেয়ার স্ক্যান হচ্ছে… API request সীমা মেনে একটির পর একটি ডেটা আনা হচ্ছে।`;let out=[],errors=0;
- for(let i=0;i<list.length;i++){let s=list[i].symbol;try{let raw=await getJSON(`${API}?endpoint=history&symbol=${encodeURIComponent(s)}&limit=120`),bars=normBars(raw),a=analyze(s,bars);if(a)out.push(a)}catch(e){errors++} $('status').textContent=`স্ক্যান চলছে: ${i+1}/${list.length} · সফল ${out.length} · ব্যর্থ ${errors}`;}
- results=out.sort((a,b)=>b.score-a.score);$('scanned').textContent=out.length;$('batchlabel').textContent=`ব্যাচ ${batch+1} · মোট ${companies.length}`;$('buys').textContent=out.filter(x=>x.signal==='BUY').length;$('sells').textContent=out.filter(x=>x.signal==='SELL').length;
+ for(let i=0;i<list.length;i++){let s=list[i].symbol;try{let raw=await getJSON(`${API}?endpoint=history&symbol=${encodeURIComponent(s)}&limit=120`),bars=normBars(raw),a=analyze(s,bars,list[i].sector);if(a)out.push(a)}catch(e){errors++} $('status').textContent=`স্ক্যান চলছে: ${i+1}/${list.length} · সফল ${out.length} · ব্যর্থ ${errors}`;}
+ results=out.sort((a,b)=>b.score-a.score);allResults=allResults.filter(x=>!out.some(y=>y.symbol===x.symbol)).concat(out);$('scanned').textContent=out.length;updateSectorPanel();$('batchlabel').textContent=`ব্যাচ ${batch+1} · মোট ${companies.length}`;$('buys').textContent=out.filter(x=>x.signal==='BUY').length;$('sells').textContent=out.filter(x=>x.signal==='SELL').length;
   $('stableinfo').textContent=`এই ব্যাচে ${out.filter(x=>x.stable).length}টি Stable Accumulation candidate পাওয়া গেছে। Weekly EMA50-এর জন্য অন্তত ৫০টি weekly candle প্রয়োজন; পর্যাপ্ত history না থাকলে এটি বাদ থাকবে।`;
  $('updated').textContent='সর্বশেষ ডেটা: '+new Date().toLocaleString('bn-BD')+' · প্রতিটি শেয়ারের সর্বশেষ candle date ফলাফলে দেখুন';render();$('status').textContent=`সম্পন্ন। ${out.length}টি শেয়ারের ডেটা বিশ্লেষণ হয়েছে; ${errors}টি অনুরোধ ব্যর্থ। ${companies.length}টির সম্পূর্ণ বাজার স্ক্যান করতে পরবর্তী ব্যাচ চালান।`;
- try{localStorage.setItem('dse_smart_cache',JSON.stringify({at:Date.now(),batch,results:results.map(({bars,...x})=>x)}))}catch(e){}
+ try{localStorage.setItem('dse_smart_cache',JSON.stringify({at:Date.now(),batch,results:results.map(({bars,...x})=>x),allResults:allResults.map(({bars,...x})=>x)}))}catch(e){}
 }
 function render(){let q=$('search').value.trim().toUpperCase(),f=$('filter').value,rs=results.filter(x=>(!q||x.symbol.includes(q))&&(f==='ALL'||(f==='STABLE'?x.stable:x.signal===f)));$('rows').innerHTML=rs.map(x=>`<tr data-s="${x.symbol}"><td><b>${x.symbol}</b><br><small>${x.date}</small></td><td>${x.close.toFixed(2)}</td><td><b>${x.score}</b><div class="bar"><i style="width:${x.score}%"></i></div></td><td><span class="pill ${x.signal.toLowerCase()}">${x.signal}</span></td><td>${x.rd.toFixed(1)} / ${x.rw.toFixed(1)}</td><td>${x.md.toFixed(1)} / ${x.mw.toFixed(1)}</td><td>${x.rv.toFixed(2)}x</td><td>${x.e20>x.e50?'20&gt;50':'20&lt;50'}</td><td>${x.entry.toFixed(2)}</td><td>${x.stop.toFixed(2)}</td><td>${x.target.toFixed(2)}</td></tr>`).join('')||'<tr><td colspan="11">এই ফিল্টারে কোনো ফল নেই</td></tr>';
  document.querySelectorAll('#rows tr[data-s]').forEach(tr=>tr.onclick=()=>show(results.find(x=>x.symbol===tr.dataset.s)))}
@@ -121,7 +119,23 @@ function show(x){selected=x;$('chartname').textContent=x.symbol+' · '+x.signal+
   const closes=x.bars.map(z=>z.close),m20=ema(closes,20).slice(-45),m50=ema(closes,50).slice(-45);
   [[m20,'#2bd39a'],[m50,'#f4c45e']].forEach(([series,color])=>{ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;series.forEach((val,i)=>{let xx=15+i*step+step/2,yy=ys(val);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)});ctx.stroke()});
   $('details').innerHTML=`<b>EMA20 / EMA50:</b> ${x.e20.toFixed(2)} / ${x.e50.toFixed(2)} · <b>MA Trend:</b> ${x.e20>x.e50?'Bullish':'Bearish'}<br><b>Weekly EMA20 / EMA50:</b> ${Number.isFinite(x.we20)?x.we20.toFixed(2):'N/A'} / ${Number.isFinite(x.we50)?x.we50.toFixed(2):'N/A'}<br><b>RSI D/W:</b> ${x.rd.toFixed(1)} / ${x.rw.toFixed(1)} · <b>MFI D/W:</b> ${x.md.toFixed(1)} / ${x.mw.toFixed(1)}<br><b>RVOL:</b> ${x.rv.toFixed(2)}x · <b>ATR:</b> ${x.a.toFixed(2)} · <b>Support:</b> ${x.support.toFixed(2)} · <b>Resistance:</b> ${x.resist.toFixed(2)}<br><b>Wyckoff/VSA proxy:</b> ${x.phase} · <b>MACD hist:</b> ${x.hist.toFixed(3)}<br><b>Entry:</b> ${x.entry.toFixed(2)} · <b>Stop:</b> ${x.stop.toFixed(2)} · <b>Target:</b> ${x.target.toFixed(2)}<br><small>এগুলো নিয়মভিত্তিক আনুমানিক স্তর; ট্রেডের আগে ব্রোকার/DSE quote যাচাই করুন।</small>`}
-$('load').onclick=async()=>{busy(true);try{if(!companies.length){let data=await getJSON(`${API}?endpoint=companies`);companies=arrFrom(data).map(normCompany).filter(x=>x.symbol);$('universe').textContent=companies.length;if(!companies.length)throw Error('API থেকে কোম্পানি তালিকা পড়া যায়নি; API schema পরিবর্তিত হতে পারে।')}batch=0;await scanBatch()}catch(e){$('status').textContent='সমস্যা: '+e.message+'. API/CORS/ইন্টারনেট পরীক্ষা করুন।'}finally{busy(false)}};
+function findObjects(o,out=[],depth=0){if(!o||typeof o!=='object'||depth>6)return out;if(Array.isArray(o)){for(const v of o)findObjects(v,out,depth+1);return out;}out.push(o);for(const v of Object.values(o))if(v&&typeof v==='object')findObjects(v,out,depth+1);return out}
+function fmt(v){return Number.isFinite(Number(v))?Number(v).toLocaleString('en-US',{maximumFractionDigits:2}):String(v??'—')}
+function updateDsex(data){const objs=findObjects(data),pick=(keys)=>{for(const o of objs){let key=Object.keys(o).find(k=>keys.includes(k.toLowerCase()));if(key!==undefined&&o[key]!==null)return o[key]}return null};
+ let dsexObj=objs.find(o=>Object.entries(o).some(([k,v])=>/index|symbol|name/i.test(k)&&String(v).toUpperCase().includes('DSEX')))||objs.find(o=>Object.keys(o).some(k=>/dsex/i.test(k)));
+ let value=dsexObj?(dsexObj.value??dsexObj.close??dsexObj.last??dsexObj.index??dsexObj.dsex):pick(['dsex','index_value','value','close','last']);
+ let change=dsexObj?(dsexObj.change??dsexObj.change_points??dsexObj.points):pick(['change','change_points','change_percent','percent_change']);
+ let date=dsexObj?(dsexObj.date??dsexObj.trade_date??dsexObj.updated_at):pick(['date','trade_date','updated_at']);
+ $('dsextrend').innerHTML=`DSEX: <b>${value!==null?fmt(value):'API response-এ DSEX value field শনাক্ত হয়নি'}</b><br>পরিবর্তন: ${change!==null?fmt(change):'প্রকাশিত হয়নি'}<br>তারিখ: ${date||'API response-এ তারিখ পাওয়া যায়নি'}`;
+ $('dsexstatus').textContent='Source: StockChartBD market endpoint · '+new Date().toLocaleString('bn-BD')+' · এটি সর্বশেষ snapshot; historical candles ছাড়া Bullish/Bearish trend নিশ্চিত করা যাবে না।';
+ $('dsexsr').textContent='DSEX historical index OHLCV endpoint পাওয়া যায়নি/ডকুমেন্টেড নয়। তাই Support/Resistance অনুমান করে দেখানো হচ্ছে না।';
+}
+function updateSectorPanel(){let map={};for(const x of allResults){let k=x.sector||'Unknown';(map[k]??=[]).push(x)}let rows=Object.entries(map).filter(([k])=>k!=='Unknown').map(([sector,a])=>{let avgCh=a.reduce((s,x)=>s+x.changePct,0)/a.length,up=a.filter(x=>x.changePct>0).length,down=a.filter(x=>x.changePct<0).length,turn=a.reduce((s,x)=>s+x.turnover,0),flow=a.reduce((s,x)=>s+(x.changePct>0?1:-1)*x.turnover,0),rvol=a.reduce((s,x)=>s+x.rv,0)/a.length;return {sector,n:a.length,avgCh,up,down,turn,flow,rvol}}).sort((a,b)=>b.avgCh-a.avgCh);
+ $('sectorstatus').textContent=`এখন পর্যন্ত ${allResults.length}টি শেয়ার স্ক্যান করা হয়েছে। ${rows.length}টি sector-এ mapping পাওয়া গেছে। সম্পূর্ণ ৪১৩টির স্ক্যান না হওয়া পর্যন্ত এটি partial ranking।`;
+ $('sectortable').innerHTML=rows.length?`<table><thead><tr><th>Sector</th><th>Scanned</th><th>Avg change</th><th>Up/Down</th><th>Turnover est.</th><th>Flow proxy</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.sector}</td><td>${x.n}</td><td style="color:${x.avgCh>=0?'#2bd39a':'#ff6878'}">${x.avgCh.toFixed(2)}%</td><td>${x.up}/${x.down}</td><td>${fmt(x.turn)}</td><td>${x.flow>=0?'Positive':'Negative'} · RVOL ${ (x.rvol).toFixed(2)}x</td></tr>`).join('')}</tbody></table>`:'Sector mapping field API response-এ পাওয়া যায়নি। Companies endpoint-এর schema যাচাই প্রয়োজন।';
+}
+async function loadMarketPanels(){try{let [market,sectors]=await Promise.all([getJSON(`${API}?endpoint=market`),getJSON(`${API}?endpoint=sectors`)]);updateDsex(market);let count=arrFrom(sectors).length;$('sectorstatus').textContent=`Sector endpoint সফলভাবে পাওয়া গেছে (${count||'response'} records)। constituent scan সম্পন্ন হলে নিচে performance ranking তৈরি হবে।`;window.__sectorApi=sectors;updateSectorPanel();}catch(e){$('dsextrend').textContent='Market API ডেটা আনতে ব্যর্থ: '+e.message;$('sectorstatus').textContent='Sector API ডেটা আনতে ব্যর্থ: '+e.message+'। কিছুক্ষণ পর আবার চেষ্টা করুন।';}}
+$('load').onclick=async()=>{busy(true);try{if(!companies.length){let data=await getJSON(`${API}?endpoint=companies`);companies=arrFrom(data).map(normCompany).filter(x=>x.symbol);$('universe').textContent=companies.length;if(!companies.length)throw Error('API থেকে কোম্পানি তালিকা পড়া যায়নি; API schema পরিবর্তিত হতে পারে।')}await loadMarketPanels();batch=0;allResults=[];await scanBatch()}catch(e){$('status').textContent='সমস্যা: '+e.message+'. API/CORS/ইন্টারনেট পরীক্ষা করুন।'}finally{busy(false)}};
 $('next').onclick=async()=>{busy(true);try{batch++;await scanBatch()}catch(e){$('status').textContent='সমস্যা: '+e.message}finally{busy(false)}};
 $('refresh').onclick=async()=>{if(!companies.length){$('load').click();return}batch=0;results=[];await $('load').click()};
 function busy(v){$('load').disabled=v;$('next').disabled=v;$('refresh').disabled=v}
