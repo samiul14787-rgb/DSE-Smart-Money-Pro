@@ -18,3 +18,11 @@
 - No API keys or secrets are needed in this static Pages version. Do not commit private credentials.
 
 Data source attribution: StockChartBD Public API; DSE Intelligence / dsebd.org.
+
+
+## Advanced UI update
+- Adds EMA 20 and EMA 50 overlays on the selected candlestick chart.
+- Adds EMA trend values and a Stable Accumulation candidate filter using available daily/weekly OHLCV-derived indicators.
+- Adds DSEX, sector, company holding and news panels that explicitly disclose when a verified data feed is not connected.
+- This remains a static GitHub Pages front end. It does not add a backend scheduler, licensed intraday feed, or automatic 400+ share full-market refresh.
+- Weekly EMA50 is only reported when at least 50 weekly candles are available; otherwise it is shown as unavailable.
