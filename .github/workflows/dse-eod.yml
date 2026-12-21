@@ -1,5 +1,5 @@
-YAML
-name: DSE EOD Data Collector
+
+YAML: DSE EOD Data Collector
 
 on:
   schedule:
