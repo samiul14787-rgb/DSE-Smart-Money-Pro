@@ -1,1120 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0a0e17">
-<title>DSE Smart Money Pro – Advanced Scanner</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSE Smart Money Pro — Advanced</title>
 <style>
-:root {
-  --bg: #0a0e17;
-  --panel: #0f1520;
-  --panel2: #151c2c;
-  --line: #1e2a3a;
-  --line2: #2a3a4e;
-  --txt: #e8f0f7;
-  --muted: #8b9cb3;
-  --green: #00d4aa;
-  --green-dim: rgba(0,212,170,.12);
-  --red: #ff4d6d;
-  --red-dim: rgba(255,77,109,.12);
-  --yellow: #fbbf24;
-  --yellow-dim: rgba(251,191,36,.12);
-  --blue: #3b82f6;
-  --blue-dim: rgba(59,130,246,.12);
-  --purple: #a78bfa;
-  --demand: rgba(0,212,170,.18);
-  --supply: rgba(255,77,109,.18);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font:14px/1.5 'Inter',system-ui,sans-serif;min-height:100vh}
-.mono{font-family:'JetBrains Mono',monospace}
-
-/* Header */
-.header{background:linear-gradient(180deg,#0f1520 0%,#0a0e17 100%);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px)}
-.header-inner{max-width:1440px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:12px}
-.logo-icon{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--green),#059669);display:flex;align-items:center;justify-content:center;font-weight:800;color:#0a0e17;font-size:16px;box-shadow:0 0 24px rgba(0,212,170,.25)}
-.logo h1{font-size:18px;font-weight:700;letter-spacing:-.02em}
-.logo h1 span{color:var(--green)}
-.logo p{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:1px}
-.header-meta{display:flex;align-items:center;gap:20px;font-size:12px;color:var(--muted)}
-.header-meta .live{display:flex;align-items:center;gap:6px}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-
-/* Nav */
-.nav{background:var(--panel);border-bottom:1px solid var(--line);overflow-x:auto}
-.nav-inner{max-width:1440px;margin:0 auto;padding:0 16px;display:flex;gap:2px}
-.nav-btn{padding:12px 16px;font-size:13px;font-weight:500;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;transition:.2s}
-.nav-btn:hover{color:var(--txt)}
-.nav-btn.active{color:var(--green);border-bottom-color:var(--green);background:linear-gradient(180deg,rgba(0,212,170,.06),transparent)}
-
-/* Layout */
-main{max-width:1440px;margin:0 auto;padding:20px}
-.tab{display:none}.tab.active{display:block;animation:fadeIn .35s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-
-/* Cards */
-.card{background:linear-gradient(160deg,var(--panel) 0%,var(--panel2) 100%);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px;transition:border-color .25s}
-.card:hover{border-color:var(--line2)}
-.card-title{font-size:14px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
-.card-title .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
-
-/* Metrics */
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.metric .label{font-size:11px;color:var(--muted);margin-bottom:4px}
-.metric .value{font-size:24px;font-weight:700;font-family:'JetBrains Mono',monospace}
-.metric .sub{font-size:10px;color:var(--muted);margin-top:2px}
-.metric.green .value{color:var(--green)}.metric.red .value{color:var(--red)}.metric.yellow .value{color:var(--yellow)}.metric.blue .value{color:var(--blue)}
-
-/* Controls */
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-button,select,input[type=text]{background:var(--panel2);color:var(--txt);border:1px solid var(--line2);border-radius:9px;padding:9px 14px;font:inherit;font-size:13px}
-button{cursor:pointer;font-weight:600;transition:.2s}
-button.primary{background:linear-gradient(135deg,#0d9488,#059669);border-color:transparent;color:#fff}
-button.primary:hover{filter:brightness(1.1)}
-button.secondary{background:var(--panel2)}
-button.secondary:hover{border-color:var(--green);color:var(--green)}
-button:disabled{opacity:.45;cursor:wait}
-input[type=text]{min-width:140px}
-input[type=text]:focus,select:focus{outline:none;border-color:var(--green)}
-
-/* Status */
-.status{padding:10px 14px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);font-size:12px;color:var(--muted);margin:10px 0}
-.status.warn{border-left:3px solid var(--yellow);background:var(--yellow-dim);color:var(--yellow)}
-.status.ok{border-left:3px solid var(--green);background:var(--green-dim);color:var(--green)}
-.status.err{border-left:3px solid var(--red);background:var(--red-dim);color:var(--red)}
-.notice{border-left:3px solid var(--yellow);padding:12px 14px;background:rgba(251,191,36,.08);border-radius:8px;font-size:12px;line-height:1.6;color:var(--muted);margin-bottom:16px}
-
-/* Table */
-.table-wrap{overflow:auto;max-height:520px;border-radius:10px;border:1px solid var(--line)}
-table{width:100%;border-collapse:collapse;min-width:900px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
-th{color:var(--muted);font-weight:600;position:sticky;top:0;background:var(--panel2);z-index:2;font-size:11px;text-transform:uppercase;letter-spacing:.03em}
-tbody tr{cursor:pointer;transition:background .15s}
-tbody tr:hover{background:rgba(0,212,170,.04)}
-tbody tr.selected{background:rgba(0,212,170,.08)}
-.pill{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.03em}
-.pill.buy{background:var(--green-dim);color:var(--green)}
-.pill.strong{background:rgba(0,212,170,.22);color:var(--green);box-shadow:0 0 12px rgba(0,212,170,.15)}
-.pill.watch{background:var(--yellow-dim);color:var(--yellow)}
-.pill.sell{background:var(--red-dim);color:var(--red)}
-.pill.demand{background:var(--green-dim);color:var(--green)}
-.pill.supply{background:var(--red-dim);color:var(--red)}
-.pill.neutral{background:rgba(139,156,179,.12);color:var(--muted)}
-
-.score-bar{height:5px;background:var(--line);border-radius:3px;width:64px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:6px}
-.score-bar i{display:block;height:100%;border-radius:3px}
-
-/* Chart */
-.chart-area{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
-@media(max-width:960px){.chart-area{grid-template-columns:1fr}}
-.chart-box{position:relative;height:300px;background:var(--panel2);border-radius:10px;border:1px solid var(--line);overflow:hidden}
-.chart-box canvas{width:100%!important;height:100%!important}
-.chart-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin-top:8px}
-.chart-legend span{display:flex;align-items:center;gap:5px}
-.leg-dot{width:8px;height:8px;border-radius:2px}
-
-/* Zone list */
-.zone-list{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto}
-.zone-item{padding:10px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);font-size:12px}
-.zone-item.demand{border-left:3px solid var(--green);background:var(--demand)}
-.zone-item.supply{border-left:3px solid var(--red);background:var(--supply)}
-.zone-item .z-title{font-weight:600;margin-bottom:2px}
-.zone-item .z-meta{color:var(--muted);font-size:11px}
-
-/* Feature grid */
-.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.feat-box{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
-.feat-box b{display:block;margin-bottom:6px;font-size:13px}
-.feat-box p{font-size:12px;color:var(--muted);line-height:1.5}
-
-/* Two col */
-.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
-@media(max-width:900px){.two{grid-template-columns:1fr}}
-
-/* Details panel */
-.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}
-.detail-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
-.detail-row span:last-child{font-family:'JetBrains Mono',monospace;font-weight:500}
-
-footer{text-align:center;padding:24px;font-size:11px;color:var(--muted);border-top:1px solid var(--line);margin-top:32px}
-.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.blue{color:var(--blue)}.muted{color:var(--muted)}
-small{font-size:11px;color:var(--muted)}
+:root{--bg:#07111f;--panel:#101e30;--panel2:#16283d;--line:#263d56;--txt:#e8f1fb;--muted:#94a9bf;--green:#29d6a0;--red:#ff687d;--yellow:#ffd166;--blue:#68a9ff;--purple:#b99cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#122b45 0,transparent 42%),var(--bg);color:var(--txt);font:14px system-ui,"Noto Sans Bengali",sans-serif}
+header{padding:18px 22px;border-bottom:1px solid var(--line);background:#091727eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+h1{font-size:21px;margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1500px;margin:auto;padding:16px}.notice{background:#352b18;border:1px solid #705b2d;color:#ffe2a0;border-radius:10px;padding:11px 13px;line-height:1.55;margin-bottom:14px}
+.nav{display:flex;gap:7px;overflow:auto;padding:5px 0 12px}.nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:9px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.nav button.active,.btn.primary{background:#135c50;border-color:#238e77}.btn:disabled{opacity:.45;cursor:wait}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(145deg,var(--panel),#0d1a2a);border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.k{color:var(--muted);font-size:12px}.v{font-size:25px;font-weight:750;margin:5px 0}.green{color:var(--green)}.red{color:var(--red)}.yellow{color:var(--yellow)}.muted{color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.row input,.row select,input,select{background:#0a1726;color:var(--txt);border:1px solid var(--line);padding:9px 10px;border-radius:8px;min-width:0}
+.row input{flex:1;min-width:150px}.section-title{font-size:16px;font-weight:700;margin:4px 0 10px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:560px}table{width:100%;border-collapse:collapse;min-width:900px}th,td{text-align:left;padding:9px;border-bottom:1px solid #20354b;font-size:12px;white-space:nowrap}th{background:#14263a;color:#b9cbe0;position:sticky;top:0}tr:hover{background:#142a40}.pill{padding:4px 7px;border-radius:20px;font-size:10px;font-weight:800}.BUY{background:#104b3b;color:#68f0ba}.WATCH{background:#59491c;color:#ffe08a}.SELL{background:#572333;color:#ff9baa}.AVOID{background:#26374b;color:#c0d1e3}
+.progress{height:7px;background:#20364d;border-radius:10px;overflow:hidden;margin:9px 0}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green))}
+.two{display:grid;grid-template-columns:1.3fr .7fr;gap:10px;margin-top:10px}.small{font-size:11px;color:var(--muted);line-height:1.5}.metricline{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #20354b}.tag{display:inline-block;background:#1b3048;color:#b8d8ff;padding:4px 7px;border-radius:7px;font-size:11px}
+canvas{width:100%;height:260px;background:#0a1726;border-radius:8px}.hidden{display:none}.alert{border-left:3px solid var(--yellow);padding:8px 10px;background:#2a271d;margin:7px 0;border-radius:6px}.goodbox{border-left:3px solid var(--green);padding:8px 10px;background:#102a29;margin:7px 0;border-radius:6px}
+@media(max-width:800px){header{position:static}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}main{padding:10px}h1{font-size:18px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v{font-size:21px}.card{padding:10px}}
 </style>
 </head>
 <body>
-
-<header class="header">
-  <div class="header-inner">
-    <div class="logo">
-      <div class="logo-icon">SM</div>
-      <div>
-        <h1>DSE Smart Money <span>Pro</span></h1>
-        <p>Auto Scanner · Supply & Demand · 5–10 Day Swing</p>
-      </div>
-    </div>
-    <div class="header-meta">
-      <div class="live"><span class="pulse"></span> <span id="clock">--:--</span></div>
-      <div>Holding: <b style="color:var(--txt)">5–10 Days</b></div>
-      <div id="hdrMarket">Market: —</div>
-    </div>
-  </div>
-</header>
-
-<nav class="nav">
-  <div class="nav-inner">
-    <button class="nav-btn active" data-tab="scan">Scanner</button>
-    <button class="nav-btn" data-tab="zones">Supply & Demand</button>
-    <button class="nav-btn" data-tab="stable">Stable Accumulation</button>
-    <button class="nav-btn" data-tab="market">DSEX & Sector</button>
-    <button class="nav-btn" data-tab="holding">Holding & News</button>
-    <button class="nav-btn" data-tab="rules">Signal Rules</button>
-  </div>
-</nav>
-
+<header><h1>🇧🇩 DSE SMART MONEY PRO <span class="tag">ADVANCED v3.0</span></h1><p>Daily + Weekly · EMA 20/50 · Smart Money Score · 5–10 Day Swing · Responsive Dashboard</p></header>
 <main>
-
-<!-- ========== SCANNER TAB ========== -->
-<div class="tab active" id="tab-scan">
-  <div class="notice">
-    <b>ডেটা সতর্কতা:</b> StockChartBD Public Daily OHLCV API ব্যবহার করা হয় (DSE অফিসিয়াল লাইভ ফিড নয়)। প্রতি IP-তে ঘণ্টায় ~১২০ request সীমা — নিরাপদে ব্যাচে ~১০০ শেয়ার স্ক্যান করুন। সিগন্যাল শিক্ষামূলক; লাভের নিশ্চয়তা নয়।
-  </div>
-
-  <div class="metrics">
-    <div class="metric"><div class="label">Universe</div><div class="value" id="universe">—</div><div class="sub">API কোম্পানি</div></div>
-    <div class="metric"><div class="label">এই ব্যাচে স্ক্যান</div><div class="value" id="scanned">0</div><div class="sub" id="batchlabel">ব্যাচ ০</div></div>
-    <div class="metric green"><div class="label">BUY Candidate</div><div class="value" id="buys">0</div><div class="sub">সব শর্ত মিললে</div></div>
-    <div class="metric red"><div class="label">SELL / Dist.</div><div class="value" id="sells">0</div><div class="sub">Exit সতর্কতা</div></div>
-    <div class="metric blue"><div class="label">Demand Zone</div><div class="value" id="demandCount">0</div><div class="sub">Near Price</div></div>
-    <div class="metric yellow"><div class="label">Supply Zone</div><div class="value" id="supplyCount">0</div><div class="sub">Near Price</div></div>
-  </div>
-
-  <div class="card">
-    <div class="card-title"><span class="dot"></span> স্ক্যান কন্ট্রোল</div>
-    <div class="controls">
-      <button class="primary" id="load">ডেটা লোড + স্ক্যান</button>
-      <button class="secondary" id="next">পরের ১০০ শেয়ার</button>
-      <button class="secondary" id="refresh">আজকের ডেটা রিফ্রেশ</button>
-      <input type="text" id="search" placeholder="Symbol খুঁজুন (GP)">
-      <select id="filter">
-        <option value="ALL">সব Signal</option>
-        <option value="BUY">BUY</option>
-        <option value="WATCH">WATCH</option>
-        <option value="SELL">SELL</option>
-        <option value="STABLE">STABLE ACCUMULATION</option>
-        <option value="DEMAND">Near Demand Zone</option>
-        <option value="SUPPLY">Near Supply Zone</option>
-      </select>
-    </div>
-    <div class="status" id="status">প্রস্তুত। প্রথমে “ডেটা লোড + স্ক্যান” চাপুন। ইন্টারনেট সংযোগ প্রয়োজন।</div>
-    <div class="muted" id="updated" style="font-size:11px">ডেটা আপডেট: —</div>
-  </div>
-
-  <div class="chart-area">
-    <div class="card" style="margin:0">
-      <div class="card-title"><span class="dot"></span> স্ক্যান ফলাফল (Score 0–100)</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Symbol</th><th>Close</th><th>Score</th><th>Signal</th>
-              <th>RSI D/W</th><th>MFI</th><th>RVOL</th>
-              <th>EMA</th><th>Zone</th><th>Entry</th><th>Stop</th><th>Target</th>
-            </tr>
-          </thead>
-          <tbody id="rows"><tr><td colspan="12" class="muted">এখনো ডেটা লোড হয়নি</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card" style="margin:0">
-      <div class="card-title"><span class="dot"></span> নির্বাচিত শেয়ার</div>
-      <div class="muted" id="chartname" style="margin-bottom:8px">কোনো শেয়ার নির্বাচন করা হয়নি</div>
-      <div class="chart-box"><canvas id="chart"></canvas></div>
-      <div class="chart-legend">
-        <span><i class="leg-dot" style="background:var(--green)"></i>EMA 20</span>
-        <span><i class="leg-dot" style="background:var(--yellow)"></i>EMA 50</span>
-        <span><i class="leg-dot" style="background:var(--green);opacity:.4"></i>Demand Zone</span>
-        <span><i class="leg-dot" style="background:var(--red);opacity:.4"></i>Supply Zone</span>
-      </div>
-      <div id="details" class="muted" style="margin-top:10px;font-size:12px">টেবিল থেকে একটি Symbol ক্লিক করুন।</div>
-    </div>
-  </div>
+<div class="notice"><b>ডেটা সতর্কতা:</b> StockChartBD public daily OHLCV API ব্যবহার করা হয়; এটি অফিসিয়াল DSE লাইভ ফিড নয়। API limit/429 এড়াতে ব্যাচ ও cache ব্যবহৃত হয়। 400+ শেয়ার একসঙ্গে বা প্রতি মিনিটে live scan এই free browser build দিতে পারে না। Holding/News/DSEX/sector-এর verified endpoint না পাওয়া পর্যন্ত কোনো সংখ্যা বা খবর বানিয়ে দেখানো হবে না। Missing/old data থাকলে Confirmed BUY বন্ধ থাকবে।</div>
+<nav class="nav" id="nav">
+<button class="active" data-page="overview">Market Overview</button><button data-page="scanner">400+ Scanner</button><button data-page="ma">MA 20/50</button><button data-page="stable">Stable Accumulation</button><button data-page="smart">Smart Money</button><button data-page="sector">Sector Analysis</button><button data-page="dsex">DSEX Analysis</button><button data-page="news">Company News</button><button data-page="holding">Holding Analysis</button><button data-page="portfolio">Portfolio</button><button data-page="alerts">Smart Alerts</button>
+</nav>
+<section id="overview" class="page active">
+<div class="grid">
+<div class="card"><div class="k">Company Universe</div><div class="v" id="universe">—</div><div class="small">API থেকে প্রাপ্ত</div></div>
+<div class="card"><div class="k">Scanned / Cached</div><div class="v" id="scanned">0</div><div class="small" id="batchInfo">Batch not started</div></div>
+<div class="card"><div class="k">Confirmed BUY</div><div class="v green" id="buyCount">0</div><div class="small">সব mandatory rule pass</div></div>
+<div class="card"><div class="k">Bullish / Bearish</div><div class="v" id="bullBear">0 / 0</div><div class="small">Unchanged: <b id="unchanged">0</b></div></div>
+<div class="card"><div class="k">Above EMA 20/50</div><div class="v" id="aboveMA">0</div><div class="small">Daily close above both</div></div>
+<div class="card"><div class="k">New High / Low</div><div class="v" id="highLow">0 / 0</div><div class="small">20-day range</div></div>
+<div class="card"><div class="k">Early Accumulation</div><div class="v yellow" id="accCount">0</div><div class="small">Watchlist signal only</div></div>
+<div class="card"><div class="k">Sell / Distribution</div><div class="v red" id="sellCount">0</div><div class="small">Exit review</div></div>
 </div>
-
-<!-- ========== SUPPLY & DEMAND TAB ========== -->
-<div class="tab" id="tab-zones">
-  <div class="card">
-    <div class="card-title"><span class="dot"></span> Supply & Demand Zone Engine</div>
-    <p class="muted" style="margin-bottom:14px;font-size:12px;line-height:1.6">
-      Zone গুলো Daily OHLCV থেকে swing high/low + volume expansion দিয়ে শনাক্ত করা হয়।
-      <b>Demand Zone</b> = মূল্য যেখানে ক্রেতারা আগে শক্তিশালীভাবে কিনেছে (potential support)।
-      <b>Supply Zone</b> = মূল্য যেখানে বিক্রেতারা আগে চাপ দিয়েছে (potential resistance)।
-      Zone-এর কাছাকাছি দাম থাকলে স্ক্যানারে আলাদা করে দেখানো হয়।
-    </p>
-    <div class="feat-grid" style="margin-bottom:16px">
-      <div class="feat-box">
-        <b class="green">Demand Zone Detection</b>
-        <p>Swing Low + পরবর্তী bullish candle(s) + volume ≥ 1.3× avg। Fresh / Tested স্ট্যাটাস।</p>
-      </div>
-      <div class="feat-box">
-        <b class="red">Supply Zone Detection</b>
-        <p>Swing High + পরবর্তী bearish candle(s) + volume ≥ 1.3× avg। Fresh / Tested স্ট্যাটাস।</p>
-      </div>
-      <div class="feat-box">
-        <b class="yellow">Proximity Filter</div>
-        <p>বর্তমান মূল্য Zone-এর ±3% এর মধ্যে থাকলে “Near Demand / Near Supply” ট্যাগ।</p>
-      </div>
-      <div class="feat-box">
-        <b class="blue">Chart Overlay</b>
-        <p>নির্বাচিত শেয়ারের চার্টে Demand (সবুজ) ও Supply (লাল) band আঁকা হয়।</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="two">
-    <div class="card">
-      <div class="card-title"><span class="dot" style="background:var(--green)"></span> Near Demand Zone (Potential Buy Area)</div>
-      <div class="table-wrap" style="max-height:400px">
-        <table>
-          <thead><tr><th>Symbol</th><th>Close</th><th>Demand Low</th><th>Demand High</th><th>Dist %</th><th>Status</th><th>Score</th></tr></thead>
-          <tbody id="demandRows"><tr><td colspan="7" class="muted">স্ক্যান করুন</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="dot" style="background:var(--red)"></span> Near Supply Zone (Potential Sell Area)</div>
-      <div class="table-wrap" style="max-height:400px">
-        <table>
-          <thead><tr><th>Symbol</th><th>Close</th><th>Supply Low</th><th>Supply High</th><th>Dist %</th><th>Status</th><th>Score</th></tr></thead>
-          <tbody id="supplyRows"><tr><td colspan="7" class="muted">স্ক্যান করুন</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
+<div class="card" style="margin-top:10px"><div class="section-title">ডেটা লোড ও স্ক্যান</div>
+<div class="row"><button class="btn primary" id="loadScan">ডেটা লোড + স্ক্যান</button><button class="btn" id="nextBatch">পরের ১০০ শেয়ার</button><button class="btn" id="refreshList">Company List Refresh</button><button class="btn" id="stopScan">Stop</button><button class="btn" id="exportCsv">Export CSV</button></div>
+<div class="progress"><i id="progressBar"></i></div><div class="small" id="status">প্রথমে ডেটা লোড + স্ক্যান চাপুন।</div>
 </div>
-
-<!-- ========== STABLE ACCUMULATION ========== -->
-<div class="tab" id="tab-stable">
-  <div class="card">
-    <div class="card-title"><span class="dot"></span> Stable Price + Smart Money Accumulation</div>
-    <p class="muted" style="font-size:12px;margin-bottom:12px">দাম EMA50-এর কাছাকাছি স্থিতিশীল, RSI/MFI শক্তিশালী এবং ভলিউম/ট্রেন্ড সহায়ক — সম্ভাব্য সেটআপ (নিশ্চিত institutional accumulation নয়)।</p>
-    <div class="feat-grid" style="margin-bottom:14px">
-      <div class="feat-box"><b>Stable Accumulation</b><p>Daily close EMA50 ±5% এর মধ্যে, Daily RSI/MFI 50+, EMA20 &gt; EMA50, RVOL 0.8×+</p></div>
-      <div class="feat-box"><b>Trend Confirmation</b><p>Weekly RSI/MFI 50+। Weekly EMA50-এর জন্য পর্যাপ্ত candle না থাকলে “তথ্য অপর্যাপ্ত”।</p></div>
-      <div class="feat-box"><b>Demand Confluence</b><p>Stable + Near Demand Zone থাকলে অতিরিক্ত কনফিডেন্স।</p></div>
-    </div>
-    <div class="status" id="stableinfo">স্ক্যানের পর Stable Accumulation ফলাফল এখানে ও Filter থেকে দেখুন।</div>
-    <div class="table-wrap" style="margin-top:12px;max-height:420px">
-      <table>
-        <thead><tr><th>Symbol</th><th>Close</th><th>Score</th><th>RSI</th><th>MFI</th><th>RVOL</th><th>EMA Status</th><th>Zone</th><th>Signal</th></tr></thead>
-        <tbody id="stableRows"><tr><td colspan="9" class="muted">স্ক্যান করুন</td></tr></tbody>
-      </table>
-    </div>
-  </div>
+<div class="two">
+<div class="card"><div class="section-title">Bullish Auto Ranked</div><div id="topBuys" class="small">স্ক্যান শেষে তালিকা আসবে।</div></div>
+<div class="card"><div class="section-title">Market Risk Gate</div><div id="riskGate" class="alert">DSEX/Sector verified data unavailable — Market risk status unknown. BUY confidence capped / confirmation blocked until context verified.</div></div>
 </div>
-
-<!-- ========== MARKET & SECTOR ========== -->
-<div class="tab" id="tab-market">
-  <div class="metrics">
-    <div class="metric"><div class="label">DSEX / Market</div><div class="value" id="dsexVal" style="font-size:18px">—</div><div class="sub" id="dsexChg">—</div></div>
-    <div class="metric"><div class="label">Volume Status</div><div class="value" id="volStatus" style="font-size:16px">—</div></div>
-    <div class="metric yellow"><div class="label">Market Bias</div><div class="value" id="mktBias" style="font-size:16px">—</div></div>
-    <div class="metric"><div class="label">Sectors Loaded</div><div class="value" id="secCount">—</div></div>
-  </div>
-
-  <div class="two">
-    <div class="card">
-      <div class="card-title"><span class="dot"></span> DSEX Market Technical</div>
-      <div id="dsextrend" class="muted" style="font-size:13px;line-height:1.7">Market API থেকে ডেটা আনা হচ্ছে…</div>
-      <div id="dsexsr" class="muted" style="margin-top:10px;font-size:12px">DSEX ঐতিহাসিক candle API না থাকলে S/R দেখানো হবে না।</div>
-      <div class="status" id="dsexstatus" style="margin-top:12px">Market endpoint-এর সর্বশেষ তথ্য।</div>
-      <div class="notice" style="margin-top:12px;margin-bottom:0">
-        <b>Risk Rule:</b> DSEX বা Sector Bearish থাকলে শক্তিশালী শেয়ারেও Risk Warning দেখাবে। জোর করে BUY বলবে না।
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="dot"></span> Sector Money Flow Ranking</div>
-      <div class="status" id="sectorstatus">Companies/Sectors API + স্ক্যানকৃত শেয়ার থেকে summary তৈরি হবে।</div>
-      <div id="sectortable" class="table-wrap muted" style="margin-top:10px;max-height:360px">এখনো Sector ডেটা নেই। প্রথম ব্যাচ স্ক্যান করুন।</div>
-      <p class="muted" style="margin-top:8px;font-size:11px">Money Flow = constituent price/volume estimate; প্রকৃত institutional net inflow নয়। সব শেয়ার স্ক্যান না হওয়া পর্যন্ত ranking আংশিক।</p>
-    </div>
-  </div>
-</div>
-
-<!-- ========== HOLDING & NEWS ========== -->
-<div class="tab" id="tab-holding">
-  <div class="two">
-    <div class="card">
-      <div class="card-title"><span class="dot"></span> Shareholding Dashboard</div>
-      <div class="feat-box" style="margin-bottom:12px">
-        <b>Sponsor / Director · Institutional · Foreign · Public</b>
-        <p id="holdingstatus">এই Public API-এর প্রকাশিত endpoint তালিকায় shareholding breakdown-এর নির্দিষ্ট JSON endpoint নেই। তাই শতাংশ বানিয়ে দেখানো হবে না। রিপোর্ট তারিখসহ আসল ডেটা পাওয়া গেলে যুক্ত করা যাবে।</p>
-      </div>
-      <div class="notice" style="margin:0">
-        Holding তথ্য কোম্পানি যে তারিখে প্রকাশ করেছে সেই তারিখ দেখাতে হবে। প্রতিদিনের পরিবর্তন হিসেবে দেখানো যাবে না। বড় পরিবর্তন হলে Alert।
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-title"><span class="dot"></span> Company News / PSI Intelligence</div>
-      <div class="feat-box" style="margin-bottom:12px">
-        <b>Dividend · EPS · AGM · Record Date · PSI</b>
-        <p id="newsstatus">কোম্পানি অনুযায়ী যাচাইযোগ্য news/PSI API endpoint সংযুক্ত না হওয়া পর্যন্ত live news দেখানো হবে না। Source + তারিখ + লিংকসহ যুক্ত করা যাবে যখন feed পাওয়া যাবে।</p>
-      </div>
-      <div class="status">Sentiment: Positive / Neutral / Negative — API সংযুক্ত হলে স্বয়ংক্রিয় ট্যাগ।</div>
-    </div>
-  </div>
-  <div class="card">
-    <div class="card-title"><span class="dot"></span> কেন incomplete?</div>
-    <p class="muted" style="font-size:12px;line-height:1.7">
-      StockChartBD public endpoint তালিকায় company-level shareholding ও news JSON নেই। DSE Intelligence / dsebd.org থেকে আলাদা verified feed ছাড়া এই প্যানেলগুলো fake data দিয়ে ভরা হয়নি — সততার জন্য “unavailable” রাখা হয়েছে। ভবিষ্যতে endpoint পেলে একই UI-তে তারিখ, source ও লিংকসহ যুক্ত করা যাবে।
-    </p>
-  </div>
-</div>
-
-<!-- ========== RULES ========== -->
-<div class="tab" id="tab-rules">
-  <div class="card">
-    <div class="card-title"><span class="dot"></span> Signal কীভাবে তৈরি হয়</div>
-    <div class="feat-grid">
-      <div class="feat-box"><b>Trend & Momentum</b><p>Daily + Weekly RSI(14), EMA20/50 overlay, Weekly EMA20/50 (পর্যাপ্ত history থাকলে), MACD histogram proxy</p></div>
-      <div class="feat-box"><b>Money Flow</b><p>Daily + Weekly MFI(14), RVOL বনাম ২০ দিনের গড় volume</p></div>
-      <div class="feat-box"><b>Wyckoff / VSA proxy</b><p>Spring / Upthrust, volume expansion, wide spread ও close location — শুধু OHLCV থেকে আনুমানিক</p></div>
-      <div class="feat-box"><b>Supply & Demand</b><p>Swing high/low + volume expansion দিয়ে zone। Proximity ±3%। Fresh vs Tested।</p></div>
-      <div class="feat-box"><b>Risk Management</b><p>ATR(14), ২০ দিনের support/resistance, ATR-based stop ও target</p></div>
-      <div class="feat-box"><b>Stable Accumulation</b><p>Price near EMA50, RSI/MFI ≥50, EMA20&gt;EMA50, RVOL≥0.8 — সম্ভাব্য early setup</p></div>
-    </div>
-    <p class="muted" style="margin-top:14px;font-size:11px">Weekly indicator দৈনিক candle থেকে সপ্তাহভিত্তিক aggregate করে গণনা। Wyckoff Phase A–E নিশ্চিত দাবি করা হয় না। সব শর্ত একসঙ্গে না মিললে Confirmed BUY দেখায় না।</p>
-  </div>
-</div>
-
+</section>
+<section id="scanner" class="page">
+<div class="card"><div class="section-title">400+ Share Scanner</div><div class="row"><input id="search" placeholder="Ticker / Company Search"><select id="signalFilter"><option value="ALL">All Signals</option><option>BUY</option><option>WATCH</option><option>SELL</option><option>AVOID</option></select><select id="sortBy"><option value="score">Score High → Low</option><option value="symbol">Symbol A → Z</option><option value="change">Daily Change</option></select></div>
+<div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Close</th><th>Chg%</th><th>Score</th><th>EMA20/50</th><th>RSI D/W</th><th>MFI D/W</th><th>RVOL</th><th>Demand</th><th>Supply</th><th>Signal</th><th>Missing / Risk</th></tr></thead><tbody id="results"><tr><td colspan="12">ডেটা এখনো লোড হয়নি।</td></tr></tbody></table></div></div>
+</section>
+<section id="ma" class="page"><div class="card"><div class="section-title">EMA 20/50 Trend Following Engine</div><p class="small">Daily ও Weekly EMA20/50 alignment, Golden Cross, price position এবং RSI/Volume confirmation।</p><div id="maDetails">স্ক্যানের পর ফলাফল দেখাবে।</div></div></section>
+<section id="stable" class="page"><div class="card"><div class="section-title">Stable Price + Accumulation Engine</div><p class="small">দাম তুলনামূলক স্থির (20-day range ≤ 8%), volume expansion, CMF-like money-flow proxy ও demand-zone proximity। এটি institutional order flow নয়, OHLCV-ভিত্তিক heuristic।</p><div id="stableDetails">স্ক্যানের পর ফলাফল দেখাবে।</div></div></section>
+<section id="smart" class="page"><div class="card"><div class="section-title">Smart Money Score (0–100)</div><p class="small">Trend 25 · Momentum 20 · Volume 20 · Money Flow 15 · Structure 10 · Risk/Context 10। Score probability নয়। Missing data score-কে null করে, BUY gate বন্ধ রাখে।</p><div id="smartDetails">স্ক্যানের পর ফলাফল দেখাবে।</div></div></section>
+<section id="sector" class="page"><div class="card"><div class="section-title">Sector-wise Money Flow Ranking</div><div class="alert">Sector classification বা verified sector constituents API পাওয়া যায়নি। তাই sector-wise ranking এখন unavailable; ভুল sector attribution করা হবে না।</div><div id="sectorDetails" class="small">Company metadata-তে sector field থাকলে পরে constituent-level ranking করা যাবে।</div></div></section>
+<section id="dsex" class="page"><div class="card"><div class="section-title">DSEX Index Technical Analysis</div><div class="alert">DSEX historical OHLCV endpoint এই build-এ যাচাই করা নেই। Index value, volume trend, support/resistance এবং Bullish/Bearish label দেখানো হবে না যতক্ষণ verified index series পাওয়া না যায়।</div><div class="metricline"><span>Market Condition</span><b class="yellow">UNKNOWN — DATA MISSING</b></div><div class="metricline"><span>BUY Confidence Adjustment</span><b>Confirmation blocked / risk warning</b></div></div></section>
+<section id="news" class="page"><div class="card"><div class="section-title">Company News Intelligence</div><div class="alert">Verified PSI/news source feed যুক্ত হয়নি। Dividend, EPS, AGM/EGM, Record Date, projects বা sponsor announcements কল্পনা করে দেখানো হবে না।</div><div class="small">প্রতিটি ticker-এর জন্য source URL, প্রকাশের তারিখ ও sentiment field যাচাইযোগ্য feed বা manually verified entry থেকে যুক্ত করতে হবে।</div><div id="newsRows"></div></div></section>
+<section id="holding" class="page"><div class="card"><div class="section-title">Shareholding Dashboard</div><div class="alert">Sponsor/Director, Institutional, Foreign, Public holding breakdown ও month-on-month change-এর verified disclosure endpoint এখনো সংযুক্ত নয়। তাই এই তথ্য অনুপস্থিত দেখানো হচ্ছে, অনুমান নয়।</div><div class="small">প্রয়োজনীয় fields: report date, previous report date, sponsor/director %, institutional %, foreign %, public %, source disclosure link। পরিবর্তন report-to-report; daily change নয়।</div></div></section>
+<section id="portfolio" class="page"><div class="card"><div class="section-title">Portfolio & Watchlist Tracker</div><div class="row"><input id="pSymbol" placeholder="Symbol"><input id="pQty" type="number" placeholder="Quantity"><input id="pCost" type="number" step="0.01" placeholder="Buy Price"><input id="pNow" type="number" step="0.01" placeholder="Current Price"><input id="pSL" type="number" step="0.01" placeholder="Stop-loss"><button class="btn primary" id="addPosition">Add / Update</button></div><div class="tablewrap"><table><thead><tr><th>Symbol</th><th>Qty</th><th>Cost</th><th>Current</th><th>P/L</th><th>P/L %</th><th>Stop-loss</th><th>Action</th></tr></thead><tbody id="portfolioRows"></tbody></table></div><p class="small">Portfolio data এই browser-এর local storage-এ থাকবে; অন্য device-এ sync হবে না।</p></div></section>
+<section id="alerts" class="page"><div class="card"><div class="section-title">Smart Alert System</div><p class="small">স্ক্যান করা ডেটা থেকে Golden Cross, RSI 50 cross, RVOL spike, support break, breakout এবং Sell/Distribution alert। Browser notification permission ঐচ্ছিক।</p><button class="btn" id="enableNotify">Enable Browser Alerts</button><div id="alertRows"></div></div></section>
+<div class="small" style="padding:16px 2px">Data: StockChartBD public JSON API · EOD/Daily OHLCV · 5–10 day swing screening only. Signals are rule-based, not guaranteed. Always verify quote, liquidity, corporate action and broker execution before trading.</div>
 </main>
-
-<footer>
-  DSE Smart Money Pro · StockChartBD Public API · GitHub Pages Ready<br>
-  Platform: Chrome + Windows + Android · Signals are educational, not investment advice
-</footer>
-
 <script>
-const API = 'https://www.stockchartbd.com/api/v1.php';
-const $ = id => document.getElementById(id);
-let companies = [], results = [], allResults = [], batch = 0, selected = null;
-
-const num = (...v) => { for (const x of v) { const n = Number(x); if (Number.isFinite(n)) return n } return NaN };
-function arrFrom(x) {
-  if (Array.isArray(x)) return x;
-  if (x && typeof x === 'object') {
-    for (const k of ['companies','data','history','prices','results','rows','sectors']) if (Array.isArray(x[k])) return x[k];
-  }
-  return [];
+const API='https://www.stockchartbd.com/api/v1.php', BATCH=90, CACHE='dse_adv_cache_v3', PORT='dse_adv_portfolio_v3';
+let universe=[],results=[],queue=[],running=false,alerts=[];
+const $=id=>document.getElementById(id);
+const num=x=>{let n=Number(x);return Number.isFinite(n)?n:null};
+const avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:null;
+function setStatus(s){$('status').textContent=s}
+function readCache(){try{results=JSON.parse(localStorage.getItem(CACHE)||'[]')}catch{results=[]}renderAll()}
+function saveCache(){try{localStorage.setItem(CACHE,JSON.stringify(results))}catch(e){setStatus('Cache full: '+e.message)}}
+function arrayFrom(d){if(Array.isArray(d))return d;for(const k of ['companies','data','results','history','prices','rows'])if(Array.isArray(d?.[k]))return d[k];return []}
+async function getJSON(url){let r=await fetch(url);if(r.status===429)throw Error('HTTP 429 — API rate limit; কিছুক্ষণ অপেক্ষা করে পরের batch চালান।');if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}
+function normalizeCompany(x){return {symbol:String(x.symbol||x.trading_code||x.code||x.ticker||'').trim().toUpperCase(),name:x.name||x.company_name||x.company||'',sector:x.sector||x.category||''}}
+async function loadUniverse(){setStatus('Company list loading…');let d=await getJSON(API+'?endpoint=companies');universe=arrayFrom(d).map(normalizeCompany).filter(x=>x.symbol);universe=[...new Map(universe.map(x=>[x.symbol,x])).values()];$('universe').textContent=universe.length;let recent=new Set(results.filter(x=>Date.now()-new Date(x.updated).getTime()<20*3600e3).map(x=>x.symbol));queue=universe.filter(x=>!recent.has(x.symbol));setStatus(`${universe.length} কোম্পানি পাওয়া গেছে; ${recent.size} cached, ${queue.length} আপডেট প্রয়োজন।`)}
+function field(o,keys){for(let k of keys)if(o?.[k]!==undefined&&o[k]!==null&&o[k]!=='')return o[k];return null}
+function normalizeBars(d){return arrayFrom(d).map(x=>({date:field(x,['date','trading_date','timestamp']),open:num(field(x,['open','opening_price'])),high:num(field(x,['high','high_price'])),low:num(field(x,['low','low_price'])),close:num(field(x,['close','closing_price','ltp'])),volume:num(field(x,['volume','total_volume']))})).filter(x=>x.close!==null&&x.high!==null&&x.low!==null&&x.volume!==null).sort((a,b)=>new Date(a.date)-new Date(b.date))}
+function ema(a,n){if(a.length<n)return null;let k=2/(n+1),v=avg(a.slice(0,n));for(let x of a.slice(n))v=x*k+v*(1-k);return v}
+function rsi(a,n=14){if(a.length<n+1)return null;let g=0,l=0;for(let i=a.length-n;i<a.length;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+(g/n)/(l/n))}
+function mfi(b,n=14){if(b.length<n+1)return null;let pos=0,neg=0;for(let i=b.length-n;i<b.length;i++){let tp=(b[i].high+b[i].low+b[i].close)/3,pt=(b[i-1].high+b[i-1].low+b[i-1].close)/3,m=tp*b[i].volume;if(tp>pt)pos+=m;else if(tp<pt)neg+=m}return neg===0?100:100-100/(1+pos/neg)}
+function weekly(b){let map=new Map();for(let x of b){let d=new Date(x.date),key=d.getFullYear()+'-'+String(Math.floor((d.getMonth()*31+d.getDate())/7)).padStart(2,'0')+'-'+d.getFullYear();let z=map.get(key);if(!z)map.set(key,{...x});else{z.high=Math.max(z.high,x.high);z.low=Math.min(z.low,x.low);z.close=x.close;z.volume+=x.volume}}return [...map.values()]}
+function calcZones(b){let last=b.slice(-35),lows=[],highs=[];for(let i=2;i<last.length-2;i++){let x=last[i];if(x.low<last[i-1].low&&x.low<last[i-2].low&&x.low<last[i+1].low&&x.low<last[i+2].low)lows.push(x.low);if(x.high>last[i-1].high&&x.high>last[i-2].high&&x.high>last[i+1].high&&x.high>last[i+2].high)highs.push(x.high)}return {demand:lows.length?Math.min(...lows.slice(-3)):Math.min(...last.map(x=>x.low)),supply:highs.length?Math.max(...highs.slice(-3)):Math.max(...last.map(x=>x.high))}}
+function analyze(c,b){if(b.length<60)return {symbol:c.symbol,name:c.name,signal:'AVOID',score:null,missing:['কমপক্ষে ৬০টি daily candle নেই'],updated:new Date().toISOString()};
+let close=b.map(x=>x.close),vol=b.map(x=>x.volume),w=weekly(b),wc=w.map(x=>x.close),last=b.at(-1),prev=b.at(-2),ed20=ema(close,20),ed50=ema(close,50),ew20=ema(wc,20),ew50=ema(wc,50),rd=rsi(close),rw=rsi(wc),md=mfi(b),mw=mfi(w),rvol=last.volume/(avg(vol.slice(-21,-1))||1),z=calcZones(b),range=(Math.max(...close.slice(-20))-Math.min(...close.slice(-20)))/avg(close.slice(-20))*100,change=(last.close-prev.close)/prev.close*100;
+let dTrend=ed20!==null&&ed50!==null&&ed20>ed50&&last.close>ed20,wTrend=ew20!==null&&ew50!==null&&ew20>ew50,trend=dTrend&&wTrend,mom=rd!==null&&rw!==null&&rd>50&&rw>50,flow=md!==null&&mw!==null&&md>50&&mw>50,volOK=rvol>=1.5,breakout=last.close>Math.max(...b.slice(-21,-1).map(x=>x.high)),nearDemand=last.close<=z.demand*1.035,nearSupply=last.close>=z.supply*.965,stable=range<=8&&rvol>=1.2&&nearDemand,above=last.close>ed20&&last.close>ed50;
+let score=0;score+=trend?25:dTrend?13:0;score+=mom?20:rd>45?8:0;score+=volOK?20:rvol>1?10:0;score+=flow?15:md>50?7:0;score+=breakout?10:nearDemand?8:0;score+=nearSupply?0:10;score=Math.min(100,score);
+let missing=[];if(ew20===null||ew50===null)missing.push('Weekly EMA data missing');if(rw===null)missing.push('Weekly RSI missing');if(mw===null)missing.push('Weekly MFI missing');if(!last.date)missing.push('Price date missing');let fresh=last.date?Date.now()-new Date(last.date).getTime()<5*864e5:false;if(!fresh)missing.push('Latest candle stale / date not verified');
+let marketGate='UNKNOWN'; // no verified DSEX/sector data
+let all=trend&&mom&&flow&&volOK&&breakout&&!nearSupply&&missing.length===0&&fresh&&marketGate==='BULLISH';
+let signal=all?'BUY':(stable||score>=55||breakout||trend&&mom&&flow&&volOK)?'WATCH':(last.close<ed50||change< -3)?'SELL':'AVOID';
+let why=[];if(!trend)why.push('Daily + Weekly EMA20/50 alignment fail');if(!mom)why.push('Daily/Weekly RSI > 50 fail');if(!flow)why.push('Daily/Weekly MFI > 50 fail');if(!volOK)why.push('RVOL < 1.5');if(!breakout)why.push('Resistance breakout not confirmed');if(nearSupply)why.push('Near supply zone');if(missing.length)why.push(...missing);why.push('DSEX/Sector context unavailable — Confirmed BUY disabled until market gate is verified bullish');
+return {symbol:c.symbol,name:c.name,sector:c.sector,close:last.close,change,score,signal,ed20,ed50,ew20,ew50,rd,rw,md,mw,rvol,demand:z.demand,supply:z.supply,above,breakout,stable,nearDemand,nearSupply,why,missing,updated:new Date().toISOString(),priceDate:last.date,volume:last.volume,high20:Math.max(...close.slice(-20)),low20:Math.min(...close.slice(-20)),golden:ed20>ed50&&ema(close.slice(0,-1),20)<=ema(close.slice(0,-1),50),bars:b.slice(-60)}
 }
-function normCompany(x) {
-  if (typeof x === 'string') return { symbol: x, sector: 'Unknown' };
-  return {
-    symbol: x.symbol || x.code || x.trading_code || x['TRADING CODE'] || x.tradingCode || '',
-    name: x.name || x.company_name || x['Company Name'] || '',
-    sector: x.sector || x.sector_name || x.industry || x.category || 'Unknown'
-  };
-}
-function normBars(x) {
-  return arrFrom(x).map(r => ({
-    date: r.date || r.trade_date || r.trading_date || r.DT,
-    open: num(r.open, r.open_price, r.OPENP),
-    high: num(r.high, r.high_price, r.HIGH),
-    low: num(r.low, r.low_price, r.LOW),
-    close: num(r.close, r.close_price, r.CLOSEP, r.ltp, r.LTP),
-    volume: num(r.volume, r.total_volume, r.VOLUME)
-  })).filter(r => r.date && [r.open, r.high, r.low, r.close, r.volume].every(Number.isFinite))
-    .sort((a, b) => new Date(a.date) - new Date(b.date));
-}
-
-async function getJSON(url) {
-  const res = await fetch(url, { cache: 'no-store' });
-  if (!res.ok) throw Error('HTTP ' + res.status);
-  return res.json();
-}
-
-function avg(a) { return a.length ? a.reduce((s, x) => s + x, 0) / a.length : NaN }
-function ema(a, p) {
-  let out = [], k = 2 / (p + 1), v = a[0];
-  for (let i = 0; i < a.length; i++) { v = i === 0 ? a[i] : a[i] * k + v * (1 - k); out.push(v) }
-  return out;
-}
-function rsi(a, p = 14) {
-  if (a.length < p + 1) return NaN;
-  let g = 0, l = 0;
-  for (let i = 1; i <= p; i++) { const d = a[i] - a[i - 1]; g += Math.max(d, 0); l += Math.max(-d, 0) }
-  g /= p; l /= p;
-  for (let i = p + 1; i < a.length; i++) {
-    const d = a[i] - a[i - 1];
-    g = (g * (p - 1) + Math.max(d, 0)) / p;
-    l = (l * (p - 1) + Math.max(-d, 0)) / p;
-  }
-  return l === 0 ? 100 : 100 - 100 / (1 + g / l);
-}
-function mfi(b, p = 14) {
-  if (b.length < p + 1) return NaN;
-  let pos = 0, neg = 0;
-  for (let i = b.length - p; i < b.length; i++) {
-    const t = (b[i].high + b[i].low + b[i].close) / 3;
-    const pt = (b[i - 1].high + b[i - 1].low + b[i - 1].close) / 3;
-    const m = t * b[i].volume;
-    if (t > pt) pos += m; else if (t < pt) neg += m;
-  }
-  return neg === 0 ? 100 : 100 - 100 / (1 + pos / neg);
-}
-function atr(b, p = 14) {
-  if (b.length < p + 1) return NaN;
-  const tr = [];
-  for (let i = 1; i < b.length; i++)
-    tr.push(Math.max(b[i].high - b[i].low, Math.abs(b[i].high - b[i - 1].close), Math.abs(b[i].low - b[i - 1].close)));
-  return avg(tr.slice(-p));
-}
-function weekly(b) {
-  const map = {};
-  for (const x of b) {
-    const d = new Date(x.date);
-    const day = (d.getUTCDay() + 6) % 7;
-    d.setUTCDate(d.getUTCDate() - day);
-    const k = d.toISOString().slice(0, 10);
-    if (!map[k]) map[k] = { date: k, open: x.open, high: x.high, low: x.low, close: x.close, volume: x.volume };
-    else {
-      map[k].high = Math.max(map[k].high, x.high);
-      map[k].low = Math.min(map[k].low, x.low);
-      map[k].close = x.close;
-      map[k].volume += x.volume;
-    }
-  }
-  return Object.values(map).sort((a, b) => new Date(a.date) - new Date(b.date));
-}
-
-/* ========== SUPPLY & DEMAND ZONE DETECTION ========== */
-function findZones(bars, lookback = 60) {
-  if (bars.length < 25) return { demand: [], supply: [] };
-  const slice = bars.slice(-Math.min(lookback, bars.length));
-  const volAvg = avg(slice.map(x => x.volume));
-  const demand = [], supply = [];
-  const pivot = 3; // left/right candles for swing
-
-  for (let i = pivot; i < slice.length - pivot - 2; i++) {
-    const b = slice[i];
-    // Swing Low → Demand candidate
-    let isSwingLow = true;
-    for (let j = 1; j <= pivot; j++) {
-      if (slice[i - j].low < b.low || slice[i + j].low < b.low) { isSwingLow = false; break; }
-    }
-    if (isSwingLow) {
-      // Check subsequent bullish reaction + volume
-      let reaction = false, maxVol = b.volume;
-      for (let k = i + 1; k <= Math.min(i + 5, slice.length - 1); k++) {
-        maxVol = Math.max(maxVol, slice[k].volume);
-        if (slice[k].close > b.high) reaction = true;
-      }
-      if (reaction && maxVol >= volAvg * 1.25) {
-        const zoneLow = b.low;
-        const zoneHigh = Math.min(b.open, b.close) + (b.high - b.low) * 0.15;
-        // Has price returned / tested?
-        let tested = false;
-        for (let k = i + 3; k < slice.length; k++) {
-          if (slice[k].low <= zoneHigh && slice[k].low >= zoneLow * 0.98) tested = true;
-        }
-        demand.push({
-          low: +zoneLow.toFixed(2),
-          high: +zoneHigh.toFixed(2),
-          mid: +((zoneLow + zoneHigh) / 2).toFixed(2),
-          date: b.date,
-          status: tested ? 'Tested' : 'Fresh',
-          strength: maxVol / volAvg
-        });
-      }
-    }
-
-    // Swing High → Supply candidate
-    let isSwingHigh = true;
-    for (let j = 1; j <= pivot; j++) {
-      if (slice[i - j].high > b.high || slice[i + j].high > b.high) { isSwingHigh = false; break; }
-    }
-    if (isSwingHigh) {
-      let reaction = false, maxVol = b.volume;
-      for (let k = i + 1; k <= Math.min(i + 5, slice.length - 1); k++) {
-        maxVol = Math.max(maxVol, slice[k].volume);
-        if (slice[k].close < b.low) reaction = true;
-      }
-      if (reaction && maxVol >= volAvg * 1.25) {
-        const zoneHigh = b.high;
-        const zoneLow = Math.max(b.open, b.close) - (b.high - b.low) * 0.15;
-        let tested = false;
-        for (let k = i + 3; k < slice.length; k++) {
-          if (slice[k].high >= zoneLow && slice[k].high <= zoneHigh * 1.02) tested = true;
-        }
-        supply.push({
-          low: +zoneLow.toFixed(2),
-          high: +zoneHigh.toFixed(2),
-          mid: +((zoneLow + zoneHigh) / 2).toFixed(2),
-          date: b.date,
-          status: tested ? 'Tested' : 'Fresh',
-          strength: maxVol / volAvg
-        });
-      }
-    }
-  }
-
-  // Keep strongest / nearest few
-  demand.sort((a, b) => b.strength - a.strength);
-  supply.sort((a, b) => b.strength - a.strength);
-  return {
-    demand: demand.slice(0, 4),
-    supply: supply.slice(0, 4)
-  };
-}
-
-function nearestZone(price, zones, type) {
-  if (!zones.length) return null;
-  let best = null, bestDist = Infinity;
-  for (const z of zones) {
-    const dist = type === 'demand'
-      ? Math.min(Math.abs(price - z.low), Math.abs(price - z.high), price < z.low ? z.low - price : 0)
-      : Math.min(Math.abs(price - z.low), Math.abs(price - z.high), price > z.high ? price - z.high : 0);
-    const pct = (dist / price) * 100;
-    // Inside zone counts as 0
-    const inside = price >= z.low && price <= z.high;
-    const d = inside ? 0 : pct;
-    if (d < bestDist) { bestDist = d; best = { ...z, distPct: +d.toFixed(2), inside } }
-  }
-  return bestDist <= 3.5 ? best : null; // within ~3.5%
-}
-
-function analyze(symbol, b, sector = 'Unknown') {
-  if (b.length < 35) return null;
-  const c = b.map(x => x.close), v = b.map(x => x.volume);
-  const w = weekly(b), wc = w.map(x => x.close);
-  if (w.length < 16) return null;
-
-  const rd = rsi(c), rw = rsi(wc);
-  const md = mfi(b), mw = mfi(w);
-  const e20s = ema(c, 20), e50s = ema(c, 50);
-  const e20 = e20s.at(-1), e50 = e50s.at(-1);
-  const e20prev = e20s.at(-2), e50prev = e50s.at(-2);
-  const we20s = w.length >= 25 ? ema(wc, 20) : null;
-  const we50s = w.length >= 55 ? ema(wc, 50) : null;
-  const we20 = we20s ? we20s.at(-1) : NaN;
-  const we50 = we50s ? we50s.at(-1) : NaN;
-
-  const last = b.at(-1);
-  const atr14 = atr(b);
-  const vol20 = avg(v.slice(-20));
-  const rvol = vol20 ? last.volume / vol20 : 1;
-
-  // Support / Resistance (20-day)
-  const highs = b.slice(-20).map(x => x.high);
-  const lows = b.slice(-20).map(x => x.low);
-  const res = Math.max(...highs);
-  const sup = Math.min(...lows);
-
-  // Score
-  let score = 50;
-  if (rd >= 55) score += 8; else if (rd <= 40) score -= 8;
-  if (rw >= 55) score += 6; else if (rw <= 40) score -= 6;
-  if (md >= 55) score += 7; else if (md <= 40) score -= 7;
-  if (mw >= 55) score += 5;
-  if (e20 > e50) score += 10; else score -= 8;
-  if (last.close > e20) score += 5;
-  if (rvol >= 1.3) score += 6; else if (rvol < 0.6) score -= 4;
-  if (last.close > last.open) score += 3;
-
-  // Wyckoff / VSA proxy
-  const body = Math.abs(last.close - last.open);
-  const range = last.high - last.low || 0.01;
-  const closeLoc = (last.close - last.low) / range;
-  if (rvol > 1.5 && closeLoc > 0.7 && last.close > last.open) score += 5; // demand effort
-  if (rvol > 1.5 && closeLoc < 0.3 && last.close < last.open) score -= 5; // supply effort
-
-  score = Math.max(0, Math.min(100, Math.round(score)));
-
-  // Stable accumulation
-  const nearEma50 = Math.abs(last.close - e50) / e50 <= 0.05;
-  const stable = nearEma50 && rd >= 50 && md >= 50 && e20 > e50 && rvol >= 0.8;
-
-  // Supply & Demand
-  const zones = findZones(b);
-  const nearDemand = nearestZone(last.close, zones.demand, 'demand');
-  const nearSupply = nearestZone(last.close, zones.supply, 'supply');
-
-  if (nearDemand && nearDemand.distPct <= 2) score = Math.min(100, score + 6);
-  if (nearSupply && nearSupply.distPct <= 2) score = Math.max(0, score - 5);
-
-  // Signal
-  let signal = 'WATCH';
-  if (score >= 72 && e20 > e50 && rd >= 50 && !nearSupply) signal = 'BUY';
-  if (score >= 82 && stable) signal = 'BUY';
-  if (score <= 38 || (e20 < e50 && rd < 45 && rvol > 1.2)) signal = 'SELL';
-
-  // Entry / Stop / Target
-  const entry = nearDemand ? nearDemand.high : +(last.close * 0.995).toFixed(2);
-  const stop = +(Math.min(sup, last.close - atr14 * 1.2)).toFixed(2);
-  const target = +(last.close + atr14 * 2.2).toFixed(2);
-
-  return {
-    symbol, sector, close: last.close, score, signal, stable,
-    rd: +rd.toFixed(1), rw: +rw.toFixed(1),
-    md: +md.toFixed(1), mw: Number.isFinite(mw) ? +mw.toFixed(1) : null,
-    rvol: +rvol.toFixed(2),
-    e20: +e20.toFixed(2), e50: +e50.toFixed(2),
-    we20: Number.isFinite(we20) ? +we20.toFixed(2) : null,
-    we50: Number.isFinite(we50) ? +we50.toFixed(2) : null,
-    atr: +atr14.toFixed(2),
-    support: +sup.toFixed(2), resistance: +res.toFixed(2),
-    entry, stop, target,
-    zones, nearDemand, nearSupply,
-    bars: b, e20s, e50s,
-    flow: rvol >= 1 ? 1 : -1
-  };
-}
-
-/* ========== RENDER ========== */
-function scoreColor(s) {
-  if (s >= 75) return 'var(--green)';
-  if (s >= 55) return 'var(--blue)';
-  if (s >= 40) return 'var(--yellow)';
-  return 'var(--red)';
-}
-function signalPill(sig) {
-  if (sig === 'BUY') return '<span class="pill strong">BUY</span>';
-  if (sig === 'SELL') return '<span class="pill sell">SELL</span>';
-  return '<span class="pill watch">WATCH</span>';
-}
-function zoneTag(x) {
-  if (x.nearDemand && x.nearSupply) return '<span class="pill neutral">Both</span>';
-  if (x.nearDemand) return '<span class="pill demand">Demand</span>';
-  if (x.nearSupply) return '<span class="pill supply">Supply</span>';
-  return '<span class="muted">—</span>';
-}
-
-function render() {
-  const q = ($('search').value || '').trim().toUpperCase();
-  const f = $('filter').value;
-  let list = allResults.slice();
-  if (q) list = list.filter(x => x.symbol.includes(q));
-  if (f === 'BUY') list = list.filter(x => x.signal === 'BUY');
-  if (f === 'SELL') list = list.filter(x => x.signal === 'SELL');
-  if (f === 'WATCH') list = list.filter(x => x.signal === 'WATCH');
-  if (f === 'STABLE') list = list.filter(x => x.stable);
-  if (f === 'DEMAND') list = list.filter(x => x.nearDemand);
-  if (f === 'SUPPLY') list = list.filter(x => x.nearSupply);
-
-  list.sort((a, b) => b.score - a.score);
-
-  $('rows').innerHTML = list.length ? list.map(x => `
-    <tr data-sym="${x.symbol}" class="${selected === x.symbol ? 'selected' : ''}">
-      <td><b>${x.symbol}</b></td>
-      <td class="mono">${x.close.toFixed(2)}</td>
-      <td class="mono"><span style="color:${scoreColor(x.score)}">${x.score}</span>
-        <span class="score-bar"><i style="width:${x.score}%;background:${scoreColor(x.score)}"></i></span></td>
-      <td>${signalPill(x.signal)}</td>
-      <td class="mono">${x.rd} / ${x.rw}</td>
-      <td class="mono">${x.md}</td>
-      <td class="mono">${x.rvol}x</td>
-      <td class="mono" style="font-size:11px">${x.e20 > x.e50 ? '<span class="green">↑</span>' : '<span class="red">↓</span>'} ${x.e20}/${x.e50}</td>
-      <td>${zoneTag(x)}</td>
-      <td class="mono">${x.entry}</td>
-      <td class="mono red">${x.stop}</td>
-      <td class="mono green">${x.target}</td>
-    </tr>
-  `).join('') : '<tr><td colspan="12" class="muted">কোনো ফলাফল নেই</td></tr>';
-
-  $('rows').querySelectorAll('tr[data-sym]').forEach(tr => {
-    tr.onclick = () => {
-      selected = tr.dataset.sym;
-      const item = allResults.find(x => x.symbol === selected);
-      if (item) { drawChart(item); render(); }
-    };
-  });
-
-  // Zone tables
-  const demandList = allResults.filter(x => x.nearDemand).sort((a, b) => a.nearDemand.distPct - b.nearDemand.distPct);
-  const supplyList = allResults.filter(x => x.nearSupply).sort((a, b) => a.nearSupply.distPct - b.nearSupply.distPct);
-  $('demandCount').textContent = demandList.length;
-  $('supplyCount').textContent = supplyList.length;
-
-  $('demandRows').innerHTML = demandList.length ? demandList.map(x => `
-    <tr data-sym="${x.symbol}">
-      <td><b>${x.symbol}</b></td>
-      <td class="mono">${x.close.toFixed(2)}</td>
-      <td class="mono green">${x.nearDemand.low}</td>
-      <td class="mono green">${x.nearDemand.high}</td>
-      <td class="mono">${x.nearDemand.inside ? 'Inside' : x.nearDemand.distPct + '%'}</td>
-      <td><span class="pill ${x.nearDemand.status === 'Fresh' ? 'demand' : 'watch'}">${x.nearDemand.status}</span></td>
-      <td class="mono" style="color:${scoreColor(x.score)}">${x.score}</td>
-    </tr>
-  `).join('') : '<tr><td colspan="7" class="muted">কোনো Near Demand Zone নেই</td></tr>';
-
-  $('supplyRows').innerHTML = supplyList.length ? supplyList.map(x => `
-    <tr data-sym="${x.symbol}">
-      <td><b>${x.symbol}</b></td>
-      <td class="mono">${x.close.toFixed(2)}</td>
-      <td class="mono red">${x.nearSupply.low}</td>
-      <td class="mono red">${x.nearSupply.high}</td>
-      <td class="mono">${x.nearSupply.inside ? 'Inside' : x.nearSupply.distPct + '%'}</td>
-      <td><span class="pill ${x.nearSupply.status === 'Fresh' ? 'supply' : 'watch'}">${x.nearSupply.status}</span></td>
-      <td class="mono" style="color:${scoreColor(x.score)}">${x.score}</td>
-    </tr>
-  `).join('') : '<tr><td colspan="7" class="muted">কোনো Near Supply Zone নেই</td></tr>';
-
-  // click zone rows
-  document.querySelectorAll('#demandRows tr[data-sym], #supplyRows tr[data-sym]').forEach(tr => {
-    tr.onclick = () => {
-      selected = tr.dataset.sym;
-      const item = allResults.find(x => x.symbol === selected);
-      if (item) {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('[data-tab="scan"]').classList.add('active');
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        $('tab-scan').classList.add('active');
-        drawChart(item); render();
-      }
-    };
-  });
-
-  // Stable table
-  const stables = allResults.filter(x => x.stable).sort((a, b) => b.score - a.score);
-  $('stableinfo').textContent = stables.length
-    ? `${stables.length}টি Stable Accumulation প্রার্থী পাওয়া গেছে।`
-    : 'এই ব্যাচে Stable Accumulation শর্ত পূরণ হয়নি।';
-  $('stableinfo').className = 'status ' + (stables.length ? 'ok' : '');
-  $('stableRows').innerHTML = stables.length ? stables.map(x => `
-    <tr data-sym="${x.symbol}">
-      <td><b>${x.symbol}</b></td>
-      <td class="mono">${x.close.toFixed(2)}</td>
-      <td class="mono" style="color:${scoreColor(x.score)}">${x.score}</td>
-      <td class="mono">${x.rd}</td>
-      <td class="mono">${x.md}</td>
-      <td class="mono">${x.rvol}x</td>
-      <td class="green">EMA20 &gt; EMA50</td>
-      <td>${zoneTag(x)}</td>
-      <td>${signalPill(x.signal)}</td>
-    </tr>
-  `).join('') : '<tr><td colspan="9" class="muted">নেই</td></tr>';
-
-  $('stableRows').querySelectorAll('tr[data-sym]').forEach(tr => {
-    tr.onclick = () => {
-      selected = tr.dataset.sym;
-      const item = allResults.find(x => x.symbol === selected);
-      if (item) {
-        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-        document.querySelector('[data-tab="scan"]').classList.add('active');
-        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-        $('tab-scan').classList.add('active');
-        drawChart(item); render();
-      }
-    };
-  });
-
-  $('buys').textContent = allResults.filter(x => x.signal === 'BUY').length;
-  $('sells').textContent = allResults.filter(x => x.signal === 'SELL').length;
-}
-
-/* ========== CHART WITH ZONES ========== */
-function drawChart(item) {
-  const canvas = $('chart');
-  const ctx = canvas.getContext('2d');
-  const dpr = window.devicePixelRatio || 1;
-  const rect = canvas.parentElement.getBoundingClientRect();
-  canvas.width = rect.width * dpr;
-  canvas.height = rect.height * dpr;
-  ctx.scale(dpr, dpr);
-  const W = rect.width, H = rect.height;
-  ctx.clearRect(0, 0, W, H);
-
-  const bars = item.bars.slice(-60);
-  if (bars.length < 5) return;
-
-  const pad = { t: 16, r: 16, b: 28, l: 48 };
-  const cW = W - pad.l - pad.r, cH = H - pad.t - pad.b;
-  let min = Math.min(...bars.map(x => x.low), ...item.e50s.slice(-60));
-  let max = Math.max(...bars.map(x => x.high), ...item.e20s.slice(-60));
-  // include zones in scale
-  (item.zones.demand || []).forEach(z => { min = Math.min(min, z.low); max = Math.max(max, z.high) });
-  (item.zones.supply || []).forEach(z => { min = Math.min(min, z.low); max = Math.max(max, z.high) });
-  const range = max - min || 1;
-  const y = v => pad.t + cH - ((v - min) / range) * cH;
-  const x = i => pad.l + (i + 0.5) * (cW / bars.length);
-  const bw = Math.max(2, cW / bars.length * 0.6);
-
-  // Demand zones (fill)
-  ctx.globalAlpha = 0.2;
-  (item.zones.demand || []).forEach(z => {
-    ctx.fillStyle = '#00d4aa';
-    ctx.fillRect(pad.l, y(z.high), cW, y(z.low) - y(z.high));
-  });
-  // Supply zones
-  (item.zones.supply || []).forEach(z => {
-    ctx.fillStyle = '#ff4d6d';
-    ctx.fillRect(pad.l, y(z.high), cW, y(z.low) - y(z.high));
-  });
-  ctx.globalAlpha = 1;
-
-  // Grid
-  ctx.strokeStyle = '#1e2a3a';
-  ctx.lineWidth = 1;
-  for (let i = 0; i <= 4; i++) {
-    const yy = pad.t + (cH / 4) * i;
-    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
-    const val = max - (range / 4) * i;
-    ctx.fillStyle = '#8b9cb3';
-    ctx.font = '10px JetBrains Mono, monospace';
-    ctx.textAlign = 'right';
-    ctx.fillText(val.toFixed(1), pad.l - 6, yy + 3);
-  }
-
-  // Candles
-  bars.forEach((b, i) => {
-    const up = b.close >= b.open;
-    ctx.strokeStyle = up ? '#00d4aa' : '#ff4d6d';
-    ctx.fillStyle = up ? '#00d4aa' : '#ff4d6d';
-    const cx = x(i);
-    ctx.beginPath();
-    ctx.moveTo(cx, y(b.high));
-    ctx.lineTo(cx, y(b.low));
-    ctx.stroke();
-    const top = y(Math.max(b.open, b.close));
-    const bot = y(Math.min(b.open, b.close));
-    ctx.fillRect(cx - bw / 2, top, bw, Math.max(1, bot - top));
-  });
-
-  // EMA 20
-  const e20 = item.e20s.slice(-bars.length);
-  ctx.strokeStyle = '#00d4aa';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  e20.forEach((v, i) => { const px = x(i), py = y(v); i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py) });
-  ctx.stroke();
-
-  // EMA 50
-  const e50 = item.e50s.slice(-bars.length);
-  ctx.strokeStyle = '#fbbf24';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  e50.forEach((v, i) => { const px = x(i), py = y(v); i === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py) });
-  ctx.stroke();
-
-  $('chartname').innerHTML = `<b>${item.symbol}</b> · Close ${item.close.toFixed(2)} · Score <span style="color:${scoreColor(item.score)}">${item.score}</span> · ${signalPill(item.signal)}`;
-
-  // Details
-  let zoneHtml = '';
-  if (item.nearDemand) zoneHtml += `<div class="detail-row"><span>Near Demand</span><span class="green">${item.nearDemand.low} – ${item.nearDemand.high} (${item.nearDemand.status})</span></div>`;
-  if (item.nearSupply) zoneHtml += `<div class="detail-row"><span>Near Supply</span><span class="red">${item.nearSupply.low} – ${item.nearSupply.high} (${item.nearSupply.status})</span></div>`;
-  if (!item.nearDemand && !item.nearSupply) zoneHtml += `<div class="detail-row"><span>Zone</span><span class="muted">None within 3.5%</span></div>`;
-
-  $('details').innerHTML = `
-    <div class="detail-grid">
-      <div class="detail-row"><span>RSI D / W</span><span>${item.rd} / ${item.rw}</span></div>
-      <div class="detail-row"><span>MFI D</span><span>${item.md}</span></div>
-      <div class="detail-row"><span>RVOL</span><span>${item.rvol}x</span></div>
-      <div class="detail-row"><span>EMA20 / 50</span><span>${item.e20} / ${item.e50}</span></div>
-      <div class="detail-row"><span>ATR(14)</span><span>${item.atr}</span></div>
-      <div class="detail-row"><span>Support / Res</span><span>${item.support} / ${item.resistance}</span></div>
-      <div class="detail-row"><span>Entry</span><span class="green">${item.entry}</span></div>
-      <div class="detail-row"><span>Stop</span><span class="red">${item.stop}</span></div>
-      <div class="detail-row"><span>Target</span><span class="green">${item.target}</span></div>
-      <div class="detail-row"><span>Stable Acc.</span><span>${item.stable ? '<span class="green">Yes</span>' : 'No'}</span></div>
-      ${zoneHtml}
-    </div>
-  `;
-}
-
-/* ========== SECTOR / MARKET ========== */
-function updateDsex(market) {
-  try {
-    const m = market?.data || market || {};
-    const idx = m.dsex || m.DSEX || m.index || m.last || m.close || m.value;
-    const chg = m.change || m.change_percent || m.pct || m.percent_change;
-    if (idx != null) {
-      $('dsexVal').textContent = Number(idx).toLocaleString('en', { maximumFractionDigits: 2 });
-      $('dsextrend').innerHTML = `সর্বশেষ Market Snapshot: <b>${Number(idx).toLocaleString('en', { maximumFractionDigits: 2 })}</b>`;
-    } else {
-      $('dsextrend').textContent = 'Market response-এ স্পষ্ট DSEX value পাওয়া যায়নি। Raw keys: ' + Object.keys(m).slice(0, 8).join(', ');
-    }
-    if (chg != null) {
-      const n = Number(chg);
-      $('dsexChg').textContent = (n >= 0 ? '+' : '') + n + (Math.abs(n) < 20 ? '%' : '');
-      $('dsexChg').className = 'sub ' + (n >= 0 ? 'green' : 'red');
-    }
-    $('hdrMarket').textContent = 'Market: Loaded';
-    $('mktBias').textContent = 'Snapshot';
-    $('dsexstatus').textContent = 'Market endpoint সফল। Historical DSEX candle না থাকায় full S/R ও trend state অনুমান করা হয়নি।';
-    $('dsexsr').textContent = 'Historical DSEX OHLCV endpoint প্রকাশিত নয় — S1/S2, R1/R2 বানিয়ে দেখানো হয়নি।';
-  } catch (e) {
-    $('dsextrend').textContent = 'Parse error: ' + e.message;
-  }
-}
-
-function updateSectorPanel() {
-  const bySec = {};
-  allResults.forEach(x => {
-    const s = x.sector || 'Unknown';
-    if (!bySec[s]) bySec[s] = { name: s, n: 0, score: 0, buys: 0, rvol: 0 };
-    bySec[s].n++;
-    bySec[s].score += x.score;
-    bySec[s].rvol += x.rvol;
-    if (x.signal === 'BUY') bySec[s].buys++;
-  });
-  const rows = Object.values(bySec).map(s => ({
-    ...s,
-    avgScore: s.n ? s.score / s.n : 0,
-    avgRvol: s.n ? s.rvol / s.n : 0
-  })).sort((a, b) => b.avgScore - a.avgScore);
-
-  $('secCount').textContent = rows.length || '—';
-  if (!rows.length) {
-    $('sectortable').innerHTML = '<span class="muted">স্ক্যান করুন — sector ranking তৈরি হবে।</span>';
-    return;
-  }
-  $('sectortable').innerHTML = `<table>
-    <thead><tr><th>Rank</th><th>Sector</th><th>Scanned</th><th>Avg Score</th><th>BUY</th><th>Avg RVOL</th><th>Bias</th></tr></thead>
-    <tbody>${rows.map((s, i) => {
-      const bias = s.avgScore >= 60 ? 'Bullish' : s.avgScore <= 42 ? 'Bearish' : 'Neutral';
-      const cls = bias === 'Bullish' ? 'green' : bias === 'Bearish' ? 'red' : 'yellow';
-      return `<tr>
-        <td class="mono">#${i + 1}</td>
-        <td><b>${s.name}</b></td>
-        <td class="mono">${s.n}</td>
-        <td class="mono" style="color:${scoreColor(s.avgScore)}">${s.avgScore.toFixed(1)}</td>
-        <td class="mono">${s.buys}</td>
-        <td class="mono">${s.avgRvol.toFixed(2)}x</td>
-        <td class="${cls}">${bias}</td>
-      </tr>`;
-    }).join('')}</tbody></table>`;
-  $('sectorstatus').textContent = `${rows.length} sector · ${allResults.length} শেয়ার থেকে আংশিক ranking।`;
-}
-
-async function loadMarketPanels() {
-  try {
-    const [market, sectors] = await Promise.all([
-      getJSON(`${API}?endpoint=market`),
-      getJSON(`${API}?endpoint=sectors`)
-    ]);
-    updateDsex(market);
-    const count = arrFrom(sectors).length;
-    $('sectorstatus').textContent = `Sector endpoint সফল (${count || 'response'} records)। constituent scan হলে ranking তৈরি হবে।`;
-    window.__sectorApi = sectors;
-    updateSectorPanel();
-  } catch (e) {
-    $('dsextrend').textContent = 'Market API ব্যর্থ: ' + e.message;
-    $('sectorstatus').textContent = 'Sector API ব্যর্থ: ' + e.message;
-  }
-}
-
-/* ========== SCAN ========== */
-async function scanBatch() {
-  if (!companies.length) return;
-  const size = 100;
-  const start = batch * size;
-  const slice = companies.slice(start, start + size);
-  if (!slice.length) {
-    $('status').textContent = 'সব উপলব্ধ কোম্পানি স্ক্যান করা হয়েছে (এই session)।';
-    $('status').className = 'status ok';
-    return;
-  }
-  $('batchlabel').textContent = `ব্যাচ ${batch + 1} · ${start + 1}–${start + slice.length}`;
-  $('status').textContent = `স্ক্যান চলছে: ${slice.length} শেয়ার…`;
-  $('status').className = 'status';
-
-  const out = [];
-  for (let i = 0; i < slice.length; i++) {
-    const sym = slice[i].symbol;
-    try {
-      const data = await getJSON(`${API}?endpoint=history&symbol=${encodeURIComponent(sym)}&timeframe=1d`);
-      const bars = normBars(data);
-      const r = analyze(sym, bars, slice[i].sector);
-      if (r) out.push(r);
-    } catch (e) { /* skip failed symbol */ }
-    $('scanned').textContent = allResults.length + out.length;
-    if (i % 5 === 0) $('status').textContent = `স্ক্যান: ${i + 1}/${slice.length} · পাওয়া ${out.length}`;
-  }
-
-  allResults = allResults.concat(out);
-  results = allResults;
-  try {
-    localStorage.setItem('dse_smart_cache', JSON.stringify({ at: Date.now(), n: allResults.length }));
-  } catch (e) {}
-
-  $('scanned').textContent = allResults.length;
-  $('status').textContent = `ব্যাচ ${batch + 1} সম্পন্ন · মোট ${allResults.length} শেয়ার বিশ্লেষিত · BUY ${allResults.filter(x => x.signal === 'BUY').length}`;
-  $('status').className = 'status ok';
-  $('updated').textContent = 'ডেটা আপডেট: ' + new Date().toLocaleString('bn-BD');
-  render();
-  updateSectorPanel();
-}
-
-function busy(v) {
-  $('load').disabled = v;
-  $('next').disabled = v;
-  $('refresh').disabled = v;
-}
-
-$('load').onclick = async () => {
-  busy(true);
-  try {
-    if (!companies.length) {
-      const data = await getJSON(`${API}?endpoint=companies`);
-      companies = arrFrom(data).map(normCompany).filter(x => x.symbol);
-      $('universe').textContent = companies.length;
-      if (!companies.length) throw Error('API থেকে কোম্পানি তালিকা পড়া যায়নি; schema পরিবর্তিত হতে পারে।');
-    }
-    await loadMarketPanels();
-    batch = 0;
-    allResults = [];
-    await scanBatch();
-  } catch (e) {
-    $('status').textContent = 'সমস্যা: ' + e.message + ' · API/CORS/ইন্টারনেট পরীক্ষা করুন।';
-    $('status').className = 'status err';
-  } finally { busy(false) }
-};
-
-$('next').onclick = async () => {
-  busy(true);
-  try { batch++; await scanBatch() }
-  catch (e) { $('status').textContent = 'সমস্যা: ' + e.message; $('status').className = 'status err' }
-  finally { busy(false) }
-};
-
-$('refresh').onclick = async () => {
-  if (!companies.length) { $('load').click(); return }
-  batch = 0; allResults = []; results = [];
-  await $('load').click();
-};
-
-$('search').oninput = render;
-$('filter').onchange = render;
-
-// Tabs
-document.querySelectorAll('.nav-btn').forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-    $('tab-' + btn.dataset.tab).classList.add('active');
-  };
-});
-
-// Clock
-function tick() {
-  const d = new Date();
-  $('clock').textContent = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
-}
-tick(); setInterval(tick, 30000);
-
-// Cache notice
-try {
-  const c = JSON.parse(localStorage.getItem('dse_smart_cache') || 'null');
-  if (c) {
-    $('status').textContent = 'আগের session-এর cache আছে (লাইভ নয়)। নতুন ডেটার জন্য স্ক্যান চালান।';
-    $('updated').textContent = 'শেষ cache: ' + new Date(c.at).toLocaleString('bn-BD');
-  }
-} catch (e) {}
+async function scanBatch(){if(running)return;if(!universe.length)await loadUniverse();running=true;let batch=queue.splice(0,BATCH),done=0;$('progressBar').style.width='0%';for(let c of batch){if(!running)break;try{let d=await getJSON(API+'?endpoint=history&symbol='+encodeURIComponent(c.symbol)+'&limit=220'),bars=normalizeBars(d);if(bars.length){let a=analyze(c,bars);let i=results.findIndex(x=>x.symbol===c.symbol);if(i>=0)results[i]=a;else results.push(a)}else throw Error('History response empty');}catch(e){let old=results.find(x=>x.symbol===c.symbol);if(old){old.missing=[...(old.missing||[]),'Refresh failed: '+e.message];old.signal='AVOID';old.why=[...(old.why||[]),'Refresh failed; previous cache is not a fresh confirmation']}else results.push({symbol:c.symbol,name:c.name,signal:'AVOID',score:null,missing:['Data unavailable: '+e.message],why:['No valid OHLCV data']})}
+done++;$('progressBar').style.width=(done/Math.max(1,batch.length)*100)+'%';$('batchInfo').textContent=`এই ব্যাচ ${done}/${batch.length} · queue ${queue.length}`;if(done%5===0){saveCache();renderAll()}if(String(e=>e).length<0){}await new Promise(r=>setTimeout(r,650))}
+running=false;saveCache();renderAll();setStatus(`Batch complete: ${done} processed. Remaining ${queue.length}. HTTP 429 হলে পরে আবার চালান; এক ঘণ্টায় provider limit মানুন।`)}
+function renderAll(){let valid=results.filter(x=>x.close),buy=valid.filter(x=>x.signal==='BUY'),bull=valid.filter(x=>x.change>0),bear=valid.filter(x=>x.change<0),unch=valid.filter(x=>x.change===0),above=valid.filter(x=>x.above),hi=valid.filter(x=>x.close>=x.high20),lo=valid.filter(x=>x.close<=x.low20),acc=valid.filter(x=>x.stable),sell=valid.filter(x=>x.signal==='SELL');$('scanned').textContent=results.length;$('buyCount').textContent=buy.length;$('bullBear').textContent=bull.length+' / '+bear.length;$('unchanged').textContent=unch.length;$('aboveMA').textContent=above.length;$('highLow').textContent=hi.length+' / '+lo.length;$('accCount').textContent=acc.length;$('sellCount').textContent=sell.length;
+let sorted=[...valid].sort((a,b)=>(b.score??-1)-(a.score??-1));$('topBuys').innerHTML=sorted.slice(0,8).map(x=>`<div class="metricline"><span><b>${x.symbol}</b> <span class="muted">${x.close?.toFixed(2)||'—'}</span></span><span>${x.score??'—'} / 100 · <b class="${x.signal==='BUY'?'green':'yellow'}">${x.signal}</b></span></div>`).join('')||'No scan results';
+let f=($('search')?.value||'').toUpperCase(),sf=$('signalFilter')?.value||'ALL',srt=$('sortBy')?.value||'score';let view=valid.filter(x=>(!f||x.symbol.includes(f)||String(x.name).toUpperCase().includes(f))&&(sf==='ALL'||x.signal===sf));view.sort((a,b)=>srt==='symbol'?a.symbol.localeCompare(b.symbol):srt==='change'?(b.change||0)-(a.change||0):(b.score??-1)-(a.score??-1));
+$('results').innerHTML=view.map(x=>`<tr><td><b>${x.symbol}</b></td><td>${x.close?.toFixed(2)}</td><td class="${x.change>=0?'green':'red'}">${x.change?.toFixed(2)}%</td><td>${x.score??'—'}</td><td>${x.ed20?.toFixed(2)||'—'} / ${x.ed50?.toFixed(2)||'—'}</td><td>${x.rd?.toFixed(1)||'—'} / ${x.rw?.toFixed(1)||'—'}</td><td>${x.md?.toFixed(1)||'—'} / ${x.mw?.toFixed(1)||'—'}</td><td>${x.rvol?.toFixed(2)||'—'}x</td><td>${x.demand?.toFixed(2)||'—'}</td><td>${x.supply?.toFixed(2)||'—'}</td><td><span class="pill ${x.signal}">${x.signal}</span></td><td title="${(x.why||[]).join('; ')}">${(x.why||[]).slice(0,2).join('; ')||'—'}</td></tr>`).join('')||'<tr><td colspan="12">No matching result</td></tr>';
+$('maDetails').innerHTML=valid.filter(x=>x.above).sort((a,b)=>(b.score||0)-(a.score||0)).slice(0,30).map(x=>`<div class="metricline"><b>${x.symbol}</b><span>EMA20 ${x.ed20.toFixed(2)} · EMA50 ${x.ed50.toFixed(2)} · Weekly ${x.ew20?.toFixed(2)||'—'}/${x.ew50?.toFixed(2)||'—'}</span></div>`).join('')||'No share above both daily EMA20/50';
+$('stableDetails').innerHTML=valid.filter(x=>x.stable).map(x=>`<div class="metricline"><b>${x.symbol}</b><span>Range ≤8% · RVOL ${x.rvol.toFixed(2)}x · Demand ${x.demand.toFixed(2)} · WATCH only</span></div>`).join('')||'No stable accumulation setup detected';
+$('smartDetails').innerHTML=sorted.slice(0,40).map(x=>`<div class="metricline"><b>${x.symbol}</b><span>Score ${x.score??'—'} · ${x.signal} · ${x.why?.slice(0,3).join(' / ')||''}</span></div>`).join('')||'No scan results';
+renderPortfolio();renderAlerts()}
+function renderPortfolio(){let p=[];try{p=JSON.parse(localStorage.getItem(PORT)||'[]')}catch{}$('portfolioRows').innerHTML=p.map((x,i)=>{let pl=(x.now-x.cost)*x.qty,pct=(x.now-x.cost)/x.cost*100;return `<tr><td>${x.sym}</td><td>${x.qty}</td><td>${x.cost}</td><td>${x.now}</td><td class="${pl>=0?'green':'red'}">${pl.toFixed(2)}</td><td>${pct.toFixed(2)}%</td><td>${x.sl||'—'}</td><td><button class="btn" onclick="delPosition(${i})">Delete</button></td></tr>`}).join('')||'<tr><td colspan="8">No positions</td></tr>'}
+window.delPosition=i=>{let p=JSON.parse(localStorage.getItem(PORT)||'[]');p.splice(i,1);localStorage.setItem(PORT,JSON.stringify(p));renderPortfolio()}
+function renderAlerts(){let a=[];for(let x of results){if(x.golden)a.push(`${x.symbol}: Golden Cross`);if(x.rd!==null&&x.rd>50)a.push(`${x.symbol}: RSI above 50`);if(x.rvol>=1.5)a.push(`${x.symbol}: Volume spike ${x.rvol.toFixed(2)}x`);if(x.signal==='SELL')a.push(`${x.symbol}: SELL / distribution review`);if(x.change< -4)a.push(`${x.symbol}: Sharp price weakness`)}$('alertRows').innerHTML=a.slice(0,100).map(x=>`<div class="metricline">${x}</div>`).join('')||'No alerts';}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));$(b.dataset.page).classList.add('active')});
+$('loadScan').onclick=async()=>{try{await loadUniverse();await scanBatch()}catch(e){setStatus(e.message)}};
+$('nextBatch').onclick=()=>scanBatch().catch(e=>setStatus(e.message));
+$('refreshList').onclick=()=>loadUniverse().catch(e=>setStatus(e.message));
+$('stopScan').onclick=()=>{running=false;setStatus('Scan stopped by user.')};
+['search','signalFilter','sortBy'].forEach(id=>$(id).addEventListener('input',renderAll));
+$('exportCsv').onclick=()=>{let cols=['symbol','close','change','score','signal','ed20','ed50','rd','rw','md','mw','rvol','demand','supply','priceDate','why'];let csv=[cols.join(','),...results.map(x=>cols.map(k=>'"'+String(x[k]??'').replaceAll('"','""')+'"').join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='DSE_Smart_Money_Advanced.csv';a.click();URL.revokeObjectURL(a.href)};
+$('addPosition').onclick=()=>{let sym=$('pSymbol').value.trim().toUpperCase(),qty=num($('pQty').value),cost=num($('pCost').value),now=num($('pNow').value),sl=num($('pSL').value);if(!sym||!qty||!cost||now===null)return alert('Symbol, quantity, buy price ও current price দিন');let p=JSON.parse(localStorage.getItem(PORT)||'[]'),i=p.findIndex(x=>x.sym===sym),v={sym,qty,cost,now,sl};if(i>=0)p[i]=v;else p.push(v);localStorage.setItem(PORT,JSON.stringify(p));renderPortfolio()};
+$('enableNotify').onclick=async()=>{if(!('Notification'in window))return alert('Browser notification supported নয়');let p=await Notification.requestPermission();alert('Notification permission: '+p)};
+readCache();
 </script>
-</body>
-</html>
+</body></html>

@@ -1,41 +1,28 @@
-# DSE Smart Money Pro – Advanced Scanner
+# DSE Smart Money Pro — Advanced v3.0
 
-বাংলা responsive browser dashboard for screening DSE shares using StockChartBD daily OHLCV history.
+Responsive browser dashboard for DSE daily/weekly swing screening (5–10 days).
 
-**New in this build**
-- Supply & Demand Zone detection (swing high/low + volume expansion)
-- Near Demand / Near Supply filters and dedicated tab
-- Chart overlay for Demand (green) and Supply (red) zones
-- Stable Accumulation + Zone confluence
-- Modern dark UI with tabs, score bars, live metrics
-- Sector ranking from scanned constituents
-- Honest “unavailable” panels for Holding & News (no fake data)
+## Install / deploy
+1. Extract this ZIP.
+2. Upload `index.html`, `README.md`, and `.github/workflows/pages.yml` to the root of `samiul14787-rgb/DSE-Smart-Money-Pro`.
+3. GitHub → Settings → Pages → Build and deployment → GitHub Actions.
+4. Push to `main`; open the Pages URL.
 
-## GitHub Pages deployment
-1. Upload all files in this folder to the root of `samiul14787-rgb/DSE-Smart-Money-Pro`.
-2. In GitHub, open **Settings → Pages**.
-3. Under **Build and deployment**, select **GitHub Actions** if it is not already selected.
-4. Push to the `main` branch. The workflow publishes the static dashboard.
+## Included
+- Daily + weekly EMA20/50, RSI and MFI; RVOL; breakout filter.
+- Strict Confirmed BUY gate: daily+weekly EMA trend, RSI >50, MFI >50, RVOL >=1.5, resistance breakout, no nearby supply, adequate and fresh data. DSEX/sector context is not verified in this free frontend build, so market risk remains UNKNOWN and BUY confidence is not represented as certain.
+- Smart Money score (rule-based, not probability), stable accumulation watch, demand/supply zones.
+- Universe scan in batches with browser cache, manual continue, stop, CSV export.
+- Portfolio/watchlist tracker stored locally in the browser.
+- Alert list: golden cross, RSI above 50, volume spike, sell/weakness.
+- Holding and news panels explicitly show unavailable until verified disclosure/news sources are integrated.
 
-## How to use
-1. Open the page (or open `index.html` locally).
-2. Click **ডেটা লোড + স্ক্যান** — loads company list + first ~100 shares.
-3. Use **পরের ১০০ শেয়ার** for the next batch (API rate limit ≈ 120 req/hour/IP).
-4. Click any symbol for chart + EMA20/50 + Supply/Demand zones.
-5. Filter: BUY / WATCH / SELL / STABLE ACCUMULATION / Near Demand / Near Supply.
-
-## Supply & Demand logic
-- **Demand zone**: swing low + bullish reaction + volume ≥ ~1.25× average → green band on chart.
-- **Supply zone**: swing high + bearish reaction + volume ≥ ~1.25× average → red band on chart.
-- **Near zone**: price within ≈ 3.5% of zone (or inside). Tagged Fresh / Tested.
-- Score gets a small boost near demand and a penalty near supply.
-
-## Data and limitations
-- Browser calls StockChartBD public API (not an official DSE live feed).
-- Daily OHLCV only — not 1-minute/intraday.
-- Rate limit ≈ 120 requests/hour/IP; scan in batches.
-- Wyckoff/VSA and zones are OHLCV heuristics, not true order-flow.
-- Shareholding & company news panels stay unavailable until a verified endpoint exists (no fabricated numbers).
-- Signals are educational screening tools, not investment advice.
-
-Data source: StockChartBD Public API; DSE Intelligence / dsebd.org.
+## Data limits / important
+- Uses StockChartBD public JSON endpoints: `?endpoint=companies` and `?endpoint=history&symbol=...&limit=220`.
+- This is not an official DSE feed and is not a 1-minute live feed.
+- Provider limit reported in earlier project documentation is about 120 requests/hour/IP. This build batches up to 90 per run and spaces requests, but actual limits and endpoint behavior must be confirmed. HTTP 429 requires waiting; do not repeatedly click scan.
+- The scanner requires at least 60 daily candles. Weekly candles are aggregated from daily data.
+- Holding disclosures, PSI/news, DSEX history/volume, and sector constituents are not connected in this build. The app deliberately does not invent them.
+- Supply/demand and accumulation are OHLCV heuristics, not true institutional order flow.
+- Portfolio data uses localStorage and does not sync across devices.
+- No guarantee of returns. Verify data, liquidity, price limits, corporate actions, and execution with DSE/broker before placing orders.
