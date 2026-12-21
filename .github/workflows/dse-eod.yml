@@ -1,5 +1,5 @@
 
-Name: DSE EOD Data Collector
+name: DSE EOD Data Collector
 
 on:
   schedule:
