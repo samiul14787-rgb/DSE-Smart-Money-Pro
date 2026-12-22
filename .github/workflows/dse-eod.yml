@@ -7,11 +7,18 @@ on:
     - cron: "15 10 * * 0-4"
     - cron: "15 11 * * 0-4"
     - cron: "15 12 * * 0-4"
+
   workflow_dispatch:
     inputs:
       shard:
-        description: "Shard number (0-3)"
+        description: "Select scanner batch"
         required: true
+        type: choice
+        options:
+          - "0"
+          - "1"
+          - "2"
+          - "3"
         default: "0"
 
 permissions:
@@ -24,10 +31,10 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -35,13 +42,13 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Select shard
+      - name: Select Shard
         id: shard
+        shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_SHARD: ${{ inputs.shard }}
-        shell: bash
         run: |
           if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
             VALUE="${INPUT_SHARD:-0}"
@@ -51,23 +58,32 @@ jobs:
               "15 10 * * 0-4") VALUE=1 ;;
               "15 11 * * 0-4") VALUE=2 ;;
               "15 12 * * 0-4") VALUE=3 ;;
-              *) echo "Unknown schedule"; exit 1 ;;
+              *)
+                echo "Unknown schedule"
+                exit 1
+                ;;
             esac
           fi
+
           echo "value=$VALUE" >> "$GITHUB_OUTPUT"
 
-      - name: Run DSE scanner
-        run: python scripts/daily_scan.py --shard "${{ steps.shard.outputs.value }}"
+      - name: Run EOD Scanner
+        run: |
+          python scripts/daily_scan.py \
+            --shard "${{ steps.shard.outputs.value }}"
 
-      - name: Save data snapshot
+      - name: Save JSON Snapshot
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/
+
           if ! git diff --cached --quiet; then
-            git commit -m "Update DSE EOD data"
+            git commit -m "Update DSE EOD snapshot"
             git push
           else
-            echo "No data changes."
+            echo "No snapshot changes"
           fi
 ￼Enter
