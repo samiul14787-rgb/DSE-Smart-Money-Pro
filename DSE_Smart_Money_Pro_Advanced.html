@@ -1,162 +1,1135 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSE Smart Money Pro — Advanced</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSE Smart Money Pro – Live Data</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--line:#233650;--muted:#8ea3bd;--text:#e8f0fa;--green:#20d6a2;--red:#ff647c;--yellow:#ffc857;--blue:#62a8ff;--purple:#b58cff}
-*{box-sizing:border-box}body{background:radial-gradient(ellipse at 15% 0%,#122642 0,transparent 38%),var(--bg);color:var(--text);font-family:Inter,'Hind Siliguri',sans-serif;font-size:14px}
-.navbar{background:#0b1728;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.2px}.brand span{color:var(--green)}
-.sidebar{background:#0b1728;border-right:1px solid var(--line);min-height:calc(100vh - 62px);padding:18px 12px}.nav-link{color:#9eb1c9;border-radius:10px;margin:3px 0;padding:10px 12px;text-align:left;width:100%;border:0;background:transparent}.nav-link.active,.nav-link:hover{background:#1a304c;color:white}.nav-link .ico{display:inline-block;width:25px;color:var(--green)}
-.main{padding:22px}.panel,.metric{background:linear-gradient(145deg,#122239,#0e1a2c);border:1px solid var(--line);border-radius:15px}.panel{padding:17px;margin-bottom:16px}.metric{padding:15px;height:100%;position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-20px;top:-25px;background:var(--glow,rgba(32,214,162,.10))}.metric .value{font-size:25px;font-weight:800;margin:5px 0}.muted,.text-muted{color:var(--muted)!important}.small-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}.positive{color:var(--green)!important}.negative{color:var(--red)!important}.warning{color:var(--yellow)!important}.blue{color:var(--blue)!important}.purple{color:var(--purple)!important}
-.pill{border-radius:30px;padding:4px 9px;font-size:11px;font-weight:700;display:inline-block}.pill-green{background:#123d36;color:#5ff0c3}.pill-red{background:#482433;color:#ff9aaa}.pill-yellow{background:#493a1c;color:#ffda7c}.pill-blue{background:#19365b;color:#9bc7ff}.pill-gray{background:#26374d;color:#bdcce0}
-h1,h2,h3,h4,h5{font-weight:700}h4{font-size:17px}.section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}.form-control,.form-select{background:#0b1728;border:1px solid var(--line);color:var(--text)}.form-control:focus,.form-select:focus{background:#0b1728;color:white;border-color:var(--blue);box-shadow:0 0 0 .2rem #62a8ff22}.btn-primary{background:#1879db;border:0}.btn-success{background:#087e67;border:0}.btn-outline-secondary{border-color:#415875;color:#c7d6e8}.table{--bs-table-bg:transparent;--bs-table-color:var(--text);--bs-table-border-color:var(--line);font-size:12px;vertical-align:middle}.table thead th{color:#8fa6c2;font-weight:600;white-space:nowrap}.table td{white-space:nowrap}.table-hover tbody tr:hover{--bs-table-bg:#1b304a}
-.tab-pane{display:none}.tab-pane.active{display:block}.engine{border:1px solid var(--line);border-radius:12px;padding:13px;background:#0c192a;height:100%}.engine h5{font-size:14px}.engine .score{font-size:23px;font-weight:800}.progress{height:6px;background:#24364e}.progress-bar{background:var(--green)}.zone-demand{background:#0e6b5433;border:1px solid #1bb98b66;color:#67e7bd}.zone-supply{background:#a42d4933;border:1px solid #ff647c66;color:#ff9aaa}
-.chart-wrap{height:310px;position:relative}.tag{font-size:10px;border:1px solid var(--line);padding:3px 7px;border-radius:6px;color:#a9bdd5}.alert-row{border-left:3px solid var(--yellow);background:#17263b;padding:10px 12px;border-radius:7px;margin-bottom:8px}.demo-banner{background:#45371b;border:1px solid #806327;color:#ffdc8a;padding:9px 12px;border-radius:9px;font-size:12px}.status-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--yellow);margin-right:5px}.hide{display:none!important}
-@media(max-width:767px){.sidebar{min-height:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px;display:flex;overflow:auto;gap:4px}.sidebar .nav-link{white-space:nowrap;width:auto;font-size:12px;padding:8px}.main{padding:13px}.metric .value{font-size:20px}.chart-wrap{height:250px}}
+  :root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #111827;
+    --bg-card: #1a2332;
+    --bg-card-hover: #243044;
+    --border: #2d3a4f;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-green: #10b981;
+    --accent-green-dim: rgba(16, 185, 129, 0.15);
+    --accent-red: #ef4444;
+    --accent-red-dim: rgba(239, 68, 68, 0.15);
+    --accent-blue: #3b82f6;
+    --accent-blue-dim: rgba(59, 130, 246, 0.15);
+    --accent-purple: #8b5cf6;
+    --accent-purple-dim: rgba(139, 92, 246, 0.15);
+    --accent-amber: #f59e0b;
+    --accent-amber-dim: rgba(245, 158, 11, 0.15);
+    --accent-cyan: #06b6d4;
+    --gradient-green: linear-gradient(135deg, #10b981, #059669);
+    --gradient-red: linear-gradient(135deg, #ef4444, #dc2626);
+    --gradient-blue: linear-gradient(135deg, #3b82f6, #2563eb);
+    --gradient-purple: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); min-height: 100vh; line-height: 1.5; }
+  .header { background: linear-gradient(90deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); border-bottom: 1px solid var(--border); padding: 12px 24px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; backdrop-filter: blur(12px); }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo-icon { width: 42px; height: 42px; background: var(--gradient-green); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; color: #fff; }
+  .logo-text h1 { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .logo-text span { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+  .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .market-status { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+  .market-status.bullish { background: var(--accent-green-dim); color: var(--accent-green); }
+  .market-status.bearish { background: var(--accent-red-dim); color: var(--accent-red); }
+  .market-status.sideways { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .pulse { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+  .clock { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text-secondary); }
+  .live-badge { background: var(--accent-red-dim); color: var(--accent-red); padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .nav-tabs { display: flex; gap: 4px; padding: 12px 24px; background: var(--bg-secondary); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .nav-tab { padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 500; color: var(--text-secondary); cursor: pointer; white-space: nowrap; transition: all 0.2s; border: none; background: transparent; }
+  .nav-tab:hover { background: var(--bg-card); color: var(--text-primary); }
+  .nav-tab.active { background: var(--accent-blue-dim); color: var(--accent-blue); font-weight: 600; }
+  .main { padding: 20px 24px; max-width: 1600px; margin: 0 auto; }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 20px; box-shadow: var(--shadow); }
+  .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+  .card-title { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .card-title .icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  @media (max-width: 1200px) { .grid-4 { grid-template-columns: 1fr 1fr; } .grid-3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 768px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+  .stat-box { background: var(--bg-secondary); border-radius: 12px; padding: 16px; border: 1px solid var(--border); }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .stat-value { font-size: 22px; font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .stat-value.green { color: var(--accent-green); } .stat-value.red { color: var(--accent-red); }
+  .stat-value.blue { color: var(--accent-blue); } .stat-value.amber { color: var(--accent-amber); }
+  .stat-value.purple { color: var(--accent-purple); }
+  .stat-sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+  .badge-green { background: var(--accent-green-dim); color: var(--accent-green); }
+  .badge-red { background: var(--accent-red-dim); color: var(--accent-red); }
+  .badge-blue { background: var(--accent-blue-dim); color: var(--accent-blue); }
+  .badge-amber { background: var(--accent-amber-dim); color: var(--accent-amber); }
+  .badge-purple { background: var(--accent-purple-dim); color: var(--accent-purple); }
+  .badge-cyan { background: rgba(6,182,212,0.15); color: var(--accent-cyan); }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; padding: 10px 12px; color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 12px; border-bottom: 1px solid rgba(45,58,79,0.5); vertical-align: middle; }
+  tr:hover td { background: rgba(36,48,68,0.5); }
+  .ticker { font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan); }
+  .price { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .change-up { color: var(--accent-green); } .change-down { color: var(--accent-red); }
+  .score-circle { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; font-family: 'JetBrains Mono', monospace; }
+  .score-strong { background: var(--gradient-green); color: #fff; }
+  .score-buy { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
+  .score-watch { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; }
+  .score-avoid { background: var(--gradient-red); color: #fff; }
+  .progress-bar { height: 6px; background: var(--bg-secondary); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; border-radius: 3px; transition: width 0.6s ease; }
+  .engine-card { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 12px; padding: 18px; position: relative; overflow: hidden; }
+  .engine-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .engine-card.early::before { background: var(--gradient-blue); }
+  .engine-card.trend::before { background: var(--gradient-green); }
+  .engine-card.breakout::before { background: var(--gradient-purple); }
+  .engine-title { font-size: 14px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .condition-list { list-style: none; margin: 12px 0; }
+  .condition-list li { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 4px 0; color: var(--text-secondary); }
+  .cond-ok { color: var(--accent-green); } .cond-fail { color: var(--accent-red); } .cond-na { color: var(--text-muted); }
+  .alert-box { padding: 12px 16px; border-radius: 10px; font-size: 13px; display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+  .alert-warning { background: var(--accent-amber-dim); border: 1px solid rgba(245,158,11,0.3); color: var(--accent-amber); }
+  .alert-danger { background: var(--accent-red-dim); border: 1px solid rgba(239,68,68,0.3); color: var(--accent-red); }
+  .alert-success { background: var(--accent-green-dim); border: 1px solid rgba(16,185,129,0.3); color: var(--accent-green); }
+  .alert-info { background: var(--accent-blue-dim); border: 1px solid rgba(59,130,246,0.3); color: var(--accent-blue); }
+  .holding-bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin: 8px 0; }
+  .holding-seg { display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: #fff; }
+  .news-item { padding: 14px 0; border-bottom: 1px solid rgba(45,58,79,0.5); }
+  .news-item:last-child { border-bottom: none; }
+  .news-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .news-meta { font-size: 11px; color: var(--text-muted); display: flex; gap: 12px; flex-wrap: wrap; }
+  .sr-level { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; }
+  .sr-support { background: var(--accent-green-dim); } .sr-resistance { background: var(--accent-red-dim); }
+  .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: center; }
+  .filter-input { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; color: var(--text-primary); font-size: 13px; outline: none; min-width: 180px; }
+  .filter-input:focus { border-color: var(--accent-blue); }
+  .btn { padding: 8px 16px; border-radius: 8px; border: none; font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-primary { background: var(--gradient-blue); color: #fff; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-secondary); }
+  .btn-outline:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .btn-refresh { background: var(--accent-green-dim); color: var(--accent-green); border: 1px solid rgba(16,185,129,0.3); }
+  .footer { text-align: center; padding: 24px; color: var(--text-muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 40px; }
+  .market-banner { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  .dsex-value { font-size: 32px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .confidence-meter { width: 120px; height: 120px; position: relative; }
+  .confidence-meter svg { transform: rotate(-90deg); }
+  .confidence-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .confidence-text .val { font-size: 24px; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .confidence-text .lbl { font-size: 10px; color: var(--text-muted); }
+  .loading { text-align: center; padding: 40px; color: var(--text-muted); }
+  .spinner { width: 32px; height: 32px; border: 3px solid var(--border); border-top-color: var(--accent-blue); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .data-source { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+  .update-bar { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px; }
 </style>
 </head>
 <body>
-<nav class="navbar navbar-expand px-3 py-3">
- <div class="container-fluid"><div class="brand fs-5">◈ DSE <span>SMART MONEY</span> PRO</div><div class="d-flex align-items-center gap-2"><span class="pill pill-yellow"><span class="status-dot"></span>DEMO MODE</span><span class="tag">v2.0 Advanced</span></div></div>
+
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon">SP</div>
+    <div class="logo-text">
+      <h1>DSE Smart Money Pro</h1>
+      <span>Live Data • Advanced Scanner</span>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="live-badge" id="liveBadge"><span class="pulse"></span> LIVE</div>
+    <div class="market-status bullish" id="marketStatus">
+      <span class="pulse"></span>
+      <span id="marketConditionText">Loading...</span>
+    </div>
+    <div class="clock" id="clock">--:--:--</div>
+    <button class="btn btn-refresh" onclick="refreshAllData()" id="refreshBtn">↻ Refresh</button>
+  </div>
+</header>
+
+<nav class="nav-tabs" id="navTabs">
+  <button class="nav-tab active" data-section="overview">Overview</button>
+  <button class="nav-tab" data-section="ma-scanner">MA + Zone Scanner</button>
+  <button class="nav-tab" data-section="accumulation">Smart Accumulation</button>
+  <button class="nav-tab" data-section="holding">Shareholding</button>
+  <button class="nav-tab" data-section="news">News Intelligence</button>
+  <button class="nav-tab" data-section="dsex">DSEX Analysis</button>
+  <button class="nav-tab" data-section="sector">Sector Money Flow</button>
+  <button class="nav-tab" data-section="sr">Support / Resistance</button>
+  <button class="nav-tab" data-section="breakout">Breakout Detector</button>
+  <button class="nav-tab" data-section="wyckoff">Wyckoff + VSA</button>
+  <button class="nav-tab" data-section="entry">Entry / SL / Target</button>
+  <button class="nav-tab" data-section="alerts">Smart Alerts</button>
+  <button class="nav-tab" data-section="portfolio">Portfolio</button>
+  <button class="nav-tab" data-section="scoring">Smart Score</button>
 </nav>
-<div class="container-fluid"><div class="row">
-<aside class="col-md-2 col-lg-2 sidebar">
- <button class="nav-link active" data-tab="overview"><span class="ico">▦</span> Overview</button>
- <button class="nav-link" data-tab="scanner"><span class="ico">⌕</span> Smart Scanner</button>
- <button class="nav-link" data-tab="chart"><span class="ico">▥</span> Chart & Zones</button>
- <button class="nav-link" data-tab="market"><span class="ico">◉</span> DSEX Market</button>
- <button class="nav-link" data-tab="sectors"><span class="ico">▤</span> Sector Flow</button>
- <button class="nav-link" data-tab="company"><span class="ico">▣</span> Company Intel</button>
- <button class="nav-link" data-tab="portfolio"><span class="ico">▧</span> Portfolio</button>
- <button class="nav-link" data-tab="alerts"><span class="ico">♢</span> Smart Alerts</button>
- <button class="nav-link" data-tab="settings"><span class="ico">⚙</span> Data & Settings</button>
-</aside>
-<main class="col-md-10 col-lg-10 main">
-<div class="demo-banner mb-3">⚠ <b>ডেমো ডেটা:</b> এই ফাইলে দেখানো মূল্য, স্কোর, চার্ট, Holding ও News নমুনা—লাইভ DSE ডেটা নয়। Backend/Data Feed সংযুক্ত না হওয়া পর্যন্ত কোনো ফলাফলকে বাস্তব BUY/SELL সিদ্ধান্ত হিসেবে ব্যবহার করবেন না।</div>
 
-<section id="overview" class="tab-pane active">
- <div class="d-flex flex-wrap justify-content-between align-items-center mb-3"><div><div class="small-label">MONDAY • MARKET DASHBOARD</div><h2 class="mb-1">Market Overview</h2><div class="muted">DSE Smart Money • Daily + Weekly Analysis</div></div><button class="btn btn-primary btn-sm" onclick="demoRefresh()">↻ Demo Refresh</button></div>
- <div class="row g-3 mb-3">
-  <div class="col-6 col-xl-3"><div class="metric" style="--glow:#20d6a222"><div class="small-label">DSEX INDEX</div><div class="value">5,214.62</div><span class="positive">▲ 0.42%</span> <span class="muted">DEMO</span></div></div>
-  <div class="col-6 col-xl-3"><div class="metric" style="--glow:#62a8ff22"><div class="small-label">MARKET TURNOVER</div><div class="value">৳ 428.6 Cr</div><span class="positive">▲ 8.1%</span> <span class="muted">DEMO</span></div></div>
-  <div class="col-6 col-xl-3"><div class="metric"><div class="small-label">ADVANCE / DECLINE</div><div class="value">184 / 126</div><span class="positive">Market breadth positive</span></div></div>
-  <div class="col-6 col-xl-3"><div class="metric" style="--glow:#ffc85722"><div class="small-label">SCANNED UNIVERSE</div><div class="value" id="scanCount">413</div><span class="warning">Demo universe • not verified</span></div></div>
- </div>
- <div class="row g-3">
-  <div class="col-xl-8"><div class="panel"><div class="section-title"><h4>Market Trend Snapshot</h4><span class="pill pill-yellow">DEMO</span></div><div class="chart-wrap"><canvas id="marketChart"></canvas></div></div></div>
-  <div class="col-xl-4"><div class="panel h-100"><div class="section-title"><h4>Market Condition</h4><span class="pill pill-yellow">Illustrative</span></div><div class="d-flex align-items-center justify-content-between mb-3"><div><div class="small-label">Overall DSEX Bias</div><h3 class="positive mb-0">Weak Bullish</h3></div><div class="score positive">68/100</div></div><div class="progress mb-3"><div class="progress-bar" style="width:68%"></div></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span class="muted">EMA 20 / 50</span><b class="positive">Bullish</b></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span class="muted">RSI 14</span><b>54.8</b></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span class="muted">MACD</span><b class="positive">Bullish</b></div><div class="d-flex justify-content-between py-2"><span class="muted">ADX</span><b>21.4 • Moderate</b></div><div class="alert-row mt-2">Market bearish হলে stock score বেশি হলেও BUY confidence কমানো হবে।</div></div></div>
- </div>
- <div class="row g-3"><div class="col-xl-7"><div class="panel"><div class="section-title"><h4>Top Smart Money Candidates</h4><button class="btn btn-outline-secondary btn-sm" onclick="showTab('scanner')">View Scanner →</button></div><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Symbol</th><th>Price</th><th>Smart Score</th><th>Engine</th><th>Status</th></tr></thead><tbody id="topCandidates"></tbody></table></div></div></div><div class="col-xl-5"><div class="panel"><div class="section-title"><h4>Active Risk Alerts</h4><span class="pill pill-yellow">Demo</span></div><div class="alert-row">DSEX market regime filter: Weak Bullish — normal risk caution.</div><div class="alert-row" style="border-color:var(--red)">Resistance breakout requires volume confirmation.</div><div class="alert-row" style="border-color:var(--blue)">Missing holding/news feed — not evaluated.</div></div></div></div>
-</section>
+<main class="main">
 
-<section id="scanner" class="tab-pane">
- <div class="section-title"><div><h2>Smart Money Scanner</h2><div class="muted">Three independent BUY engines • strict confirmation gate</div></div><button class="btn btn-success" onclick="runScan()">▶ Run Demo Scan</button></div>
- <div class="row g-3 mb-3">
-  <div class="col-lg-4"><div class="engine"><h5 class="positive">01 • Early Accumulation</h5><div class="muted small mb-2">Stable price + quiet money inflow</div><div class="d-flex justify-content-between"><span>Range / ATR / Volume Profile</span><b>Included</b></div><div class="d-flex justify-content-between"><span>OBV + CMF</span><b>Required</b></div><div class="d-flex justify-content-between"><span>RSI / MFI D+W</span><b>50+</b></div></div></div>
-  <div class="col-lg-4"><div class="engine"><h5 class="blue">02 • Trend Following</h5><div class="muted small mb-2">Demand + EMA trend + momentum</div><div class="d-flex justify-content-between"><span>Daily & Weekly EMA20/50</span><b>20 &gt; 50</b></div><div class="d-flex justify-content-between"><span>Price above EMA50</span><b>Required</b></div><div class="d-flex justify-content-between"><span>RSI + Volume</span><b>Confirm</b></div></div></div>
-  <div class="col-lg-4"><div class="engine"><h5 class="purple">03 • Breakout BUY</h5><div class="muted small mb-2">Resistance break + follow-through</div><div class="d-flex justify-content-between"><span>Resistance breakout</span><b>Required</b></div><div class="d-flex justify-content-between"><span>RVOL</span><b>1.2x+</b></div><div class="d-flex justify-content-between"><span>Retest / Fakeout check</span><b>Required</b></div></div></div>
- </div>
- <div class="panel"><div class="row g-2 align-items-end"><div class="col-md-3"><label class="small-label">Symbol Search</label><input id="symbolSearch" class="form-control form-control-sm" placeholder="e.g. GP, SQURPHARMA" oninput="filterRows()"></div><div class="col-md-3"><label class="small-label">Signal Engine</label><select id="engineFilter" class="form-select form-select-sm" onchange="filterRows()"><option value="all">All Engines</option><option>Early Accumulation</option><option>Trend Following</option><option>Breakout BUY</option></select></div><div class="col-md-3"><label class="small-label">Signal Status</label><select id="statusFilter" class="form-select form-select-sm" onchange="filterRows()"><option value="all">All Status</option><option>WATCH</option><option>RISK WARNING</option><option>DATA INCOMPLETE</option></select></div><div class="col-md-3"><div class="small-label">Strict BUY Gate</div><span class="pill pill-green">All conditions + verified data required</span></div></div></div>
- <div class="panel"><div class="section-title"><h4>Scanner Results</h4><span class="pill pill-yellow" id="scanStatus">Demo sample • no live feed</span></div><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Company</th><th>Price</th><th>D EMA20/50</th><th>W EMA20/50</th><th>RSI D/W</th><th>MFI D/W</th><th>RVOL</th><th>OBV / CMF</th><th>Score</th><th>Engine</th><th>Decision</th></tr></thead><tbody id="scanRows"></tbody></table></div><div class="muted small">Confirmed BUY: disabled until verified daily/weekly OHLCV, sector/index regime and all mandatory fields are available.</div></div>
-</section>
+  <div class="update-bar">
+    <div>
+      <strong>Data Source:</strong> dsebd.org + StockChartBD (Free Public API)
+      <span id="lastUpdateText" style="margin-left:12px;color:var(--text-muted)">Last update: —</span>
+    </div>
+    <div>
+      <span class="badge badge-cyan" id="dataDateBadge">—</span>
+      <span class="badge badge-blue" id="sessionBadge">—</span>
+    </div>
+  </div>
 
-<section id="chart" class="tab-pane">
- <div class="section-title"><div><h2>Chart, EMA & Supply/Demand Zones</h2><div class="muted">Candlestick-style price view • EMA • S/R • zone overlays</div></div><div class="d-flex gap-2"><select class="form-select form-select-sm" id="chartSymbol"><option>GP</option><option>SQURPHARMA</option><option>BATBC</option><option>MONNOAGML</option></select><button class="btn btn-outline-secondary btn-sm" onclick="drawChart()">Update</button></div></div>
- <div class="panel"><div class="d-flex flex-wrap gap-2 mb-2"><span class="tag">EMA 20 <b class="positive">●</b></span><span class="tag">EMA 50 <b class="blue">●</b></span><span class="tag">Demand Zone <b class="positive">▰</b></span><span class="tag">Supply Zone <b class="negative">▰</b></span><span class="tag">S1 / S2 / R1 / R2</span><span class="pill pill-yellow">Illustrative chart data</span></div><div id="priceChart" class="chart-wrap"></div><div class="row g-2 mt-2"><div class="col-6 col-lg-3"><div class="engine"><div class="small-label">EMA 20 / 50 Gap</div><h5>+2.35%</h5></div></div><div class="col-6 col-lg-3"><div class="engine"><div class="small-label">Price vs EMA50</div><h5 class="positive">Above</h5></div></div><div class="col-6 col-lg-3"><div class="engine"><div class="small-label">Golden Cross</div><h5>12 Dec 2026*</h5></div></div><div class="col-6 col-lg-3"><div class="engine"><div class="small-label">Trend</div><h5 class="positive">Bullish*</h5></div></div></div><div class="muted small mt-2">*নমুনা তথ্য। বাস্তব Golden Cross date নির্ণয়ে পর্যাপ্ত historical candles প্রয়োজন।</div></div>
- <div class="row g-3"><div class="col-lg-6"><div class="panel"><h4>Automatic Support / Resistance</h4><div class="table-responsive"><table class="table"><tr><td>R2</td><td class="negative">৳ 326.00</td><td>Major resistance</td></tr><tr><td>R1</td><td class="negative">৳ 318.50</td><td>Near resistance</td></tr><tr><td>Current</td><td>৳ 312.00</td><td>Demo</td></tr><tr><td>S1</td><td class="positive">৳ 304.00</td><td>Near support</td></tr><tr><td>S2</td><td class="positive">৳ 296.50</td><td>Major support</td></tr></table></div></div></div><div class="col-lg-6"><div class="panel"><h4>Wyckoff + VSA Footprint</h4><div class="d-flex flex-wrap gap-2"><span class="pill pill-green">Accumulation: Possible</span><span class="pill pill-yellow">Spring: Not confirmed</span><span class="pill pill-red">Upthrust: No</span><span class="pill pill-blue">Stopping Volume: Watch</span><span class="pill pill-gray">No Demand: No</span><span class="pill pill-gray">No Supply: Possible</span></div><p class="muted small mt-3 mb-0">Wyckoff/VSA pattern is probabilistic; candle + volume context is required. Pattern labels are demo placeholders.</p></div></div></div>
-</section>
+  <!-- OVERVIEW -->
+  <section class="section active" id="overview">
+    <div class="market-banner">
+      <div>
+        <div class="stat-label">DSEX Index (Live)</div>
+        <div class="dsex-value" id="dsexValue">—</div>
+        <div style="margin-top:6px">
+          <span id="dsexChange" style="font-weight:600">—</span>
+          <span style="color:var(--text-muted); margin-left:12px; font-size:13px" id="dsexVolume">Volume: —</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:24px; flex-wrap:wrap">
+        <div class="stat-box" style="min-width:110px">
+          <div class="stat-label">Market</div>
+          <div class="stat-value" style="font-size:16px" id="marketCondBox">—</div>
+        </div>
+        <div class="stat-box" style="min-width:110px">
+          <div class="stat-label">Adv / Dec</div>
+          <div class="stat-value" style="font-size:16px" id="advDecBox">—</div>
+        </div>
+        <div class="stat-box" style="min-width:110px">
+          <div class="stat-label">Turnover</div>
+          <div class="stat-value blue" style="font-size:16px" id="turnoverBox">—</div>
+        </div>
+      </div>
+      <div class="confidence-meter">
+        <svg width="120" height="120" id="confSvg">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"/>
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#10b981" stroke-width="10" id="confCircle"
+                  stroke-dasharray="326.7" stroke-dashoffset="160" stroke-linecap="round"/>
+        </svg>
+        <div class="confidence-text">
+          <div class="val" id="confVal">—</div>
+          <div class="lbl">Confidence</div>
+        </div>
+      </div>
+    </div>
 
-<section id="market" class="tab-pane">
- <h2>DSEX Technical Dashboard</h2><div class="row g-3 mt-1">
- <div class="col-lg-8"><div class="panel"><div class="section-title"><h4>DSEX Index • Technical Snapshot</h4><span class="pill pill-yellow">Demo values</span></div><div class="chart-wrap"><canvas id="dsexChart"></canvas></div></div></div>
- <div class="col-lg-4"><div class="panel"><h4>Market Regime</h4><h3 class="warning">Weak Bullish</h3><div class="progress mb-3"><div class="progress-bar" style="width:61%"></div></div><p class="muted">BUY confidence adjustment: <b class="warning">−10 points</b> (illustrative)</p><div class="alert-row">If DSEX is Bearish: block aggressive BUY labels and show Risk Warning.</div></div></div>
- </div><div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>Indicator</th><th>Value</th><th>Signal</th></tr></thead><tbody><tr><td>EMA 20 / 50</td><td>5,190 / 5,160</td><td class="positive">Bullish</td></tr><tr><td>RSI 14</td><td>54.8</td><td class="positive">Positive momentum</td></tr><tr><td>MACD</td><td>Histogram +</td><td class="positive">Bullish</td></tr><tr><td>ADX</td><td>21.4</td><td>Moderate trend</td></tr><tr><td>OBV</td><td>Rising</td><td class="positive">Positive flow</td></tr><tr><td>Support S1 / S2</td><td>5,165 / 5,110</td><td class="positive">Support</td></tr><tr><td>Resistance R1 / R2</td><td>5,245 / 5,310</td><td class="negative">Resistance</td></tr><tr><td>Volume</td><td>Increasing</td><td class="positive">Positive</td></tr></tbody></table></div></div>
-</section>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-purple-dim);color:var(--accent-purple)">⚡</div>
+          Three BUY Engines → Final BUY Candidate
+        </div>
+        <span class="badge badge-blue">Live + Calculated</span>
+      </div>
+      <div class="grid-3">
+        <div class="engine-card early">
+          <div class="engine-title"><span class="badge badge-blue">Engine 1</span> Early Accumulation</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">দাম স্থির + Smart Money Accumulation</p>
+          <ul class="condition-list">
+            <li><span class="cond-ok">✓</span> Daily EMA 50 ঊর্ধ্বমুখী (approx)</li>
+            <li><span class="cond-ok">✓</span> RSI & Volume Strength</li>
+            <li><span class="cond-ok">✓</span> Price Stable Range</li>
+            <li><span class="cond-ok">✓</span> Positive Change Bias</li>
+          </ul>
+          <div style="margin-top:12px"><span class="badge badge-green" id="engine1Count">— Stocks</span></div>
+        </div>
+        <div class="engine-card trend">
+          <div class="engine-title"><span class="badge badge-green">Engine 2</span> Trend Following</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">EMA Trend + RSI + Volume Confirmation</p>
+          <ul class="condition-list">
+            <li><span class="cond-ok">✓</span> Price > Recent Average</li>
+            <li><span class="cond-ok">✓</span> Positive Momentum</li>
+            <li><span class="cond-ok">✓</span> Volume Support</li>
+            <li><span class="cond-ok">✓</span> Sector Alignment</li>
+          </ul>
+          <div style="margin-top:12px"><span class="badge badge-green" id="engine2Count">— Stocks</span></div>
+        </div>
+        <div class="engine-card breakout">
+          <div class="engine-title"><span class="badge badge-purple">Engine 3</span> Breakout BUY</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px">Strong Gain + Volume Spike</p>
+          <ul class="condition-list">
+            <li><span class="cond-ok">✓</span> Significant % Gain</li>
+            <li><span class="cond-ok">✓</span> High Volume</li>
+            <li><span class="cond-ok">✓</span> Above Recent High Zone</li>
+            <li><span class="cond-ok">✓</span> Market Supportive</li>
+          </ul>
+          <div style="margin-top:12px"><span class="badge badge-purple" id="engine3Count">— Stocks</span></div>
+        </div>
+      </div>
+    </div>
 
-<section id="sectors" class="tab-pane">
- <div class="section-title"><div><h2>Sector-wise Money Flow</h2><div class="muted">Relative strength vs DSEX • ranking by flow + price action</div></div><span class="pill pill-yellow">Demo sector data</span></div>
- <div class="panel"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>Rank</th><th>Sector</th><th>Daily</th><th>Weekly</th><th>Turnover</th><th>A/D</th><th>Rel. Strength</th><th>CMF</th><th>RSI</th><th>EMA20/50</th><th>Signal</th></tr></thead><tbody id="sectorRows"></tbody></table></div></div>
- <div class="panel"><h4>Sector Risk Filter</h4><p class="muted mb-0">কোনো শেয়ারের BUY engine শক্তিশালী হলেও তার Sector Bearish হলে “RISK WARNING” দেখানো হবে। Sector index/constituent data না থাকলে “Not Available” দেখাবে—অনুমান করে র‍্যাঙ্ক করা হবে না।</p></div>
-</section>
+    <div class="alert-box alert-warning" id="riskWarning" style="display:none">
+      <span style="font-size:18px">⚠️</span>
+      <div><strong>Risk Warning:</strong> DSEX বা Market Breadth দুর্বল থাকায় Confirmed BUY সীমিত করা হয়েছে। শুধুমাত্র WATCH / Strong Candidate দেখানো হচ্ছে।</div>
+    </div>
 
-<section id="company" class="tab-pane">
- <div class="section-title"><div><h2>Company Holding & News Intelligence</h2><div class="muted">Disclosure date, source and original announcement link</div></div><select class="form-select form-select-sm" style="max-width:200px"><option>GP</option><option>SQURPHARMA</option><option>MONNOAGML</option></select></div>
- <div class="row g-3"><div class="col-lg-6"><div class="panel"><h4>Shareholding Dashboard</h4><span class="pill pill-yellow">No verified feed connected</span><div class="table-responsive mt-2"><table class="table"><thead><tr><th>Category</th><th>Latest %</th><th>Previous %</th><th>Change</th></tr></thead><tbody><tr><td>Sponsor / Director</td><td>—</td><td>—</td><td class="muted">Not available</td></tr><tr><td>Institutional</td><td>—</td><td>—</td><td class="muted">Not available</td></tr><tr><td>Foreign</td><td>—</td><td>—</td><td class="muted">Not available</td></tr><tr><td>Public</td><td>—</td><td>—</td><td class="muted">Not available</td></tr></tbody></table></div><div class="muted small">Latest report date: Not available • Holding change alert: Disabled until dated disclosures are sourced.</div></div></div>
- <div class="col-lg-6"><div class="panel"><h4>Company News Intelligence</h4><div class="alert-row">Latest PSI / dividend / EPS / AGM / record date: <b>Not connected</b></div><div class="alert-row" style="border-color:var(--blue)">News sentiment: Not evaluated</div><p class="muted small mb-0">News item-এর সাথে publication date, issuer/DSE source এবং original URL না থাকলে সেটিকে verified news হিসেবে দেখানো হবে না।</p></div></div></div>
-</section>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-green-dim);color:var(--accent-green)">★</div>
+          Final BUY Candidates (Live Prices)
+        </div>
+        <span class="badge badge-green">Real-time Quotes</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>LTP</th>
+              <th>Change</th>
+              <th>Volume</th>
+              <th>Score</th>
+              <th>Engine</th>
+              <th>Signal</th>
+            </tr>
+          </thead>
+          <tbody id="finalCandidates">
+            <tr><td colspan="7" class="loading"><div class="spinner"></div>Loading live data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="data-source">Prices from stockchartbd.com (dsebd.org source). Technical score is calculated on top of live price/volume.</div>
+    </div>
 
-<section id="portfolio" class="tab-pane">
- <div class="section-title"><div><h2>Portfolio & Watchlist</h2><div class="muted">নিজের holding, average cost, stop-loss and exit alert</div></div></div>
- <div class="panel"><form id="portfolioForm" class="row g-2 align-items-end"><div class="col-md-3"><label class="small-label">Symbol</label><input class="form-control form-control-sm" id="pSymbol" placeholder="e.g. GP" required></div><div class="col-md-2"><label class="small-label">Quantity</label><input class="form-control form-control-sm" id="pQty" type="number" min="1" required></div><div class="col-md-2"><label class="small-label">Average Cost</label><input class="form-control form-control-sm" id="pCost" type="number" step=".01" required></div><div class="col-md-2"><label class="small-label">Current Price</label><input class="form-control form-control-sm" id="pPrice" type="number" step=".01" required></div><div class="col-md-2"><label class="small-label">Stop-loss</label><input class="form-control form-control-sm" id="pStop" type="number" step=".01"></div><div class="col-md-1"><button class="btn btn-primary btn-sm w-100">Add</button></div></form></div>
- <div class="panel"><div class="table-responsive"><table class="table"><thead><tr><th>Symbol</th><th>Qty</th><th>Avg Cost</th><th>Current</th><th>P/L</th><th>Stop Loss</th><th>Alert</th><th></th></tr></thead><tbody id="portfolioRows"><tr><td colspan="8" class="muted">No portfolio items added.</td></tr></tbody></table></div></div>
-</section>
+    <div class="grid-4">
+      <div class="stat-box">
+        <div class="stat-label">Strong BUY (80+)</div>
+        <div class="stat-value green" id="strongBuyCount">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">BUY Watch (65-79)</div>
+        <div class="stat-value blue" id="buyWatchCount">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Live Gainers</div>
+        <div class="stat-value amber" id="gainerCount">—</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Market Breadth</div>
+        <div class="stat-value" id="breadthRatio">—</div>
+      </div>
+    </div>
+  </section>
 
-<section id="alerts" class="tab-pane">
- <h2>Smart Alert Center</h2><div class="row g-3 mt-1"><div class="col-lg-6"><div class="panel"><h4>Alert Rules</h4><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Golden Cross (EMA20 crosses EMA50)</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">RSI crosses above / below 50</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">RVOL / Volume Spike</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Support Breakdown</label></div><div class="form-check form-switch mb-2"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Breakout / False Breakout</label></div><div class="form-check form-switch"><input class="form-check-input" type="checkbox" checked><label class="form-check-label">Sell / Distribution Signal</label></div></div></div><div class="col-lg-6"><div class="panel"><h4>Recent Events</h4><div class="alert-row">Demo • EMA Golden Cross event example — date must be calculated from source candles.</div><div class="alert-row" style="border-color:var(--red)">Demo • Support breakdown alert example.</div><div class="alert-row" style="border-color:var(--blue)">System • No live data connection; alerts are inactive.</div></div></div></div>
-</section>
+  <!-- MA SCANNER -->
+  <section class="section" id="ma-scanner">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-blue-dim);color:var(--accent-blue)">📈</div>
+          Moving Average + Zone Scanner (Live)
+        </div>
+        <button class="btn btn-primary" onclick="refreshAllData()">Scan Now</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>LTP</th>
+              <th>Change %</th>
+              <th>Volume</th>
+              <th>Value (mn)</th>
+              <th>Trend Bias</th>
+              <th>Signal</th>
+            </tr>
+          </thead>
+          <tbody id="maTableBody">
+            <tr><td colspan="7" class="loading"><div class="spinner"></div>Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
-<section id="settings" class="tab-pane">
- <h2>Data Feed & Scanner Settings</h2><div class="row g-3 mt-1">
- <div class="col-lg-6"><div class="panel"><h4>Data Connection Status</h4><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span>Daily / Weekly OHLCV</span><span class="pill pill-red">Not Connected</span></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span>Intraday 1-minute feed</span><span class="pill pill-red">Not Connected</span></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span>Shareholding disclosures</span><span class="pill pill-red">Not Connected</span></div><div class="d-flex justify-content-between py-2 border-bottom border-secondary"><span>Company news / PSI</span><span class="pill pill-red">Not Connected</span></div><div class="d-flex justify-content-between py-2"><span>DSEX / Sector index data</span><span class="pill pill-red">Not Connected</span></div></div></div>
- <div class="col-lg-6"><div class="panel"><h4>Scanner Thresholds</h4><div class="row g-2"><div class="col-6"><label class="small-label">RSI Minimum</label><input class="form-control form-control-sm" value="50"></div><div class="col-6"><label class="small-label">MFI Minimum</label><input class="form-control form-control-sm" value="50"></div><div class="col-6"><label class="small-label">RVOL Minimum</label><input class="form-control form-control-sm" value="1.2"></div><div class="col-6"><label class="small-label">Strong Score</label><input class="form-control form-control-sm" value="80"></div></div><hr style="border-color:var(--line)"><label class="small-label">Import OHLCV CSV (prototype)</label><input type="file" id="csvFile" accept=".csv" class="form-control form-control-sm"><div class="muted small mt-2">CSV upload is a prototype hook; production scanner needs validated symbol mapping, date handling, corporate-action adjustment and backend storage.</div></div></div>
- </div>
- <div class="panel"><h4>Production Data Architecture</h4><ol class="muted mb-0"><li>Backend scheduler fetches DSE daily/weekly OHLCV and validates all listed symbols.</li><li>Indicator service computes EMA, RSI, MFI, RVOL, OBV, CMF, ATR, Volume Profile and S/R.</li><li>Separate verified disclosure/news collectors store source URL and publication date.</li><li>Scanner combines three engines with DSEX + sector risk filters.</li><li>Dashboard reads backend API; API keys and scraping credentials stay server-side, never inside HTML.</li></ol></div>
-</section>
-<footer class="text-center muted small py-3">DSE Smart Money Pro • Front-end prototype • Not investment advice • Demo figures are not market quotes</footer>
-</main></div></div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
-<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+  <!-- ACCUMULATION -->
+  <section class="section" id="accumulation">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-purple-dim);color:var(--accent-purple)">🏦</div>
+          Price Stable + Smart Accumulation (Live)
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:20px">
+        <div class="stat-box" style="border-left:3px solid var(--accent-blue)">
+          <div class="stat-label">Early Accumulation</div>
+          <div class="stat-value blue" id="earlyCount">—</div>
+        </div>
+        <div class="stat-box" style="border-left:3px solid var(--accent-green)">
+          <div class="stat-label">Strong Accumulation</div>
+          <div class="stat-value green" id="strongAccumCount">—</div>
+        </div>
+        <div class="stat-box" style="border-left:3px solid var(--accent-purple)">
+          <div class="stat-label">Breakout Ready</div>
+          <div class="stat-value purple" id="breakoutReadyCount">—</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Stage</th>
+              <th>LTP</th>
+              <th>Change</th>
+              <th>Volume</th>
+              <th>Strength</th>
+            </tr>
+          </thead>
+          <tbody id="accumTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOLDING (Static structure + note) -->
+  <section class="section" id="holding">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-amber-dim);color:var(--accent-amber)">👥</div>
+          Shareholding Dashboard
+        </div>
+      </div>
+      <div class="alert-box alert-info">
+        <span>ℹ️</span>
+        <div>Shareholding data is published monthly by companies on DSE. Live price is shown below. For latest official holding %, visit <a href="https://www.dse.com.bd" target="_blank" style="color:var(--accent-blue)">dse.com.bd</a> company page or CapitalInsightBD.</div>
+      </div>
+      <div id="holdingList"></div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section class="section" id="news">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:rgba(6,182,212,0.2);color:var(--accent-cyan)">📰</div>
+          Company News Intelligence
+        </div>
+      </div>
+      <div class="alert-box alert-info">
+        <span>ℹ️</span>
+        <div>Latest Price Sensitive Information (PSI) ও News সরাসরি DSE থেকে আনতে <a href="https://www.dse.com.bd" target="_blank" style="color:var(--accent-blue)">dse.com.bd</a> বা DSE mobile app ব্যবহার করুন। নিচে সাম্প্রতিক মুভারস দেখানো হচ্ছে।</div>
+      </div>
+      <div id="newsList"></div>
+    </div>
+  </section>
+
+  <!-- DSEX -->
+  <section class="section" id="dsex">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-blue-dim);color:var(--accent-blue)">📊</div>
+          DSEX Index Technical Dashboard (Live)
+        </div>
+      </div>
+      <div class="grid-4" style="margin-bottom:20px">
+        <div class="stat-box">
+          <div class="stat-label">DSEX</div>
+          <div class="stat-value" id="dsexTechVal">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">DS30</div>
+          <div class="stat-value" id="ds30Val">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">DSES</div>
+          <div class="stat-value" id="dsesVal">—</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Breadth Ratio</div>
+          <div class="stat-value" id="breadthTech">—</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div>
+          <h4 style="font-size:13px;margin-bottom:12px;color:var(--text-secondary)">Support & Resistance (Approx)</h4>
+          <div class="sr-level sr-resistance"><span>R2</span><span class="price" id="r2">—</span></div>
+          <div class="sr-level sr-resistance"><span>R1</span><span class="price" id="r1">—</span></div>
+          <div class="sr-level" style="background:var(--bg-secondary)"><span>Current</span><span class="price" id="srCurrent">—</span></div>
+          <div class="sr-level sr-support"><span>S1</span><span class="price" id="s1">—</span></div>
+          <div class="sr-level sr-support"><span>S2</span><span class="price" id="s2">—</span></div>
+        </div>
+        <div>
+          <h4 style="font-size:13px;margin-bottom:12px;color:var(--text-secondary)">Market Condition</h4>
+          <div class="stat-box" style="margin-bottom:12px">
+            <div class="stat-label">Overall</div>
+            <div class="stat-value" style="font-size:20px" id="overallCond">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Session</div>
+            <div class="stat-value blue" style="font-size:18px" id="sessionPhase">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTOR -->
+  <section class="section" id="sector">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-purple-dim);color:var(--accent-purple)">🏭</div>
+          Sector Snapshot (from tracked stocks)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sector</th>
+              <th>Stocks Tracked</th>
+              <th>Avg Change %</th>
+              <th>Bias</th>
+            </tr>
+          </thead>
+          <tbody id="sectorTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SR -->
+  <section class="section" id="sr">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-green-dim);color:var(--accent-green)">📏</div>
+          Automatic Support & Resistance (Live LTP based)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>LTP</th>
+              <th>S2</th>
+              <th>S1</th>
+              <th>R1</th>
+              <th>R2</th>
+            </tr>
+          </thead>
+          <tbody id="srTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BREAKOUT -->
+  <section class="section" id="breakout">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-purple-dim);color:var(--accent-purple)">🚀</div>
+          Breakout Detector (Live Gainers + Volume)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>LTP</th>
+              <th>Change %</th>
+              <th>Volume</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="breakoutTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- WYCKOFF -->
+  <section class="section" id="wyckoff">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-amber-dim);color:var(--accent-amber)">🧠</div>
+          Wyckoff + VSA Bias (Price/Volume derived)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>LTP</th>
+              <th>Change</th>
+              <th>Volume</th>
+              <th>Smart Money Bias</th>
+            </tr>
+          </thead>
+          <tbody id="wyckoffTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENTRY -->
+  <section class="section" id="entry">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-green-dim);color:var(--accent-green)">🎯</div>
+          Automatic Entry / SL / Target (ATR approx from LTP)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Entry</th>
+              <th>Stop-Loss</th>
+              <th>Target 1</th>
+              <th>Target 2</th>
+              <th>R:R</th>
+            </tr>
+          </thead>
+          <tbody id="entryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALERTS -->
+  <section class="section" id="alerts">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-red-dim);color:var(--accent-red)">🔔</div>
+          Smart Alert System
+        </div>
+      </div>
+      <div id="alertList"></div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section class="section" id="portfolio">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-blue-dim);color:var(--accent-blue)">💼</div>
+          Portfolio Tracker (Demo + Live Prices)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ticker</th>
+              <th>Qty</th>
+              <th>Avg Cost</th>
+              <th>Current (Live)</th>
+              <th>P&L</th>
+              <th>P&L %</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCORING -->
+  <section class="section" id="scoring">
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">
+          <div class="icon" style="background:var(--accent-green-dim);color:var(--accent-green)">⭐</div>
+          Smart Money Scoring (Live based)
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Ticker</th>
+              <th>Score</th>
+              <th>Category</th>
+              <th>LTP</th>
+              <th>Change %</th>
+              <th>Volume</th>
+            </tr>
+          </thead>
+          <tbody id="scoreTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  DSE Smart Money Pro – Live Data Edition • Educational purpose only • Not financial advice<br>
+  Data: <a href="https://stockchartbd.com" target="_blank" style="color:var(--accent-blue)">StockChartBD</a> (dsebd.org source) + official DSE API • Auto-refresh every 3 min during market hours
+</footer>
+
 <script>
-const $=s=>document.querySelector(s);
-const demoStocks=[
- {s:'GP',p:312,d:'20.1 / 18.7',w:'19.8 / 18.9',r:'57 / 54',m:'62 / 58',v:'1.45x',o:'Rising / +',score:82,e:'Trend Following',status:'WATCH'},
- {s:'SQURPHARMA',p:224,d:'218 / 211',w:'215 / 210',r:'61 / 56',m:'59 / 55',v:'1.31x',o:'Rising / +',score:78,e:'Early Accumulation',status:'WATCH'},
- {s:'BATBC',p:356,d:'362 / 370',w:'365 / 372',r:'44 / 47',m:'48 / 46',v:'0.82x',o:'Falling / −',score:42,e:'Trend Following',status:'RISK WARNING'},
- {s:'MONNOAGML',p:118,d:'115 / 121',w:'119 / 124',r:'49 / 48',m:'51 / 47',v:'1.08x',o:'Flat / −',score:54,e:'Early Accumulation',status:'DATA INCOMPLETE'},
- {s:'RENATA',p:498,d:'486 / 479',w:'481 / 474',r:'59 / 55',m:'57 / 54',v:'1.62x',o:'Rising / +',score:86,e:'Breakout BUY',status:'WATCH'},
- {s:'OLYMPIC',p:168,d:'170 / 166',w:'169 / 165',r:'52 / 51',m:'53 / 52',v:'1.24x',o:'Rising / +',score:69,e:'Trend Following',status:'WATCH'}
+// ========== CONFIG ==========
+const API_BASE = 'https://stockchartbd.com/api/v1.php';
+const DSE_MARKET = 'https://www.dsebd.org/api/live/market';
+const WATCHLIST = ['BATBC', 'GP', 'BRACBANK', 'SQURPHARMA', 'OLYMPIC', 'CITYBANK', 'ISLAMIBANK', 'BANKASIA', 'ACI', 'RENATA', 'MARICO', 'BERGERPBL', 'UPGDCL', 'TITASGAS', 'BXPHARMA'];
+const PORTFOLIO_DEMO = [
+  { ticker: 'SQURPHARMA', qty: 500, cost: 205 },
+  { ticker: 'BATBC', qty: 200, cost: 175 },
+  { ticker: 'BRACBANK', qty: 1000, cost: 62 },
+  { ticker: 'OLYMPIC', qty: 300, cost: 140 },
+  { ticker: 'GP', qty: 100, cost: 228 }
 ];
-const sectors=[
- ['1','Pharmaceuticals','+1.8%','+3.4%','৳82.4 Cr','22 / 9','+1.2%','+0.18','58','Bullish','Bullish'],
- ['2','Fuel & Power','+1.1%','+2.0%','৳54.2 Cr','18 / 10','+0.6%','+0.11','54','Bullish','Bullish'],
- ['3','Bank','+0.4%','+0.8%','৳66.1 Cr','16 / 15','+0.1%','+0.03','51','Neutral','Neutral'],
- ['4','Textile','−0.7%','−1.9%','৳38.5 Cr','8 / 21','−1.1%','−0.14','44','Bearish','Bearish'],
- ['5','Ceramics','−1.2%','−2.6%','৳12.1 Cr','4 / 9','−1.8%','−0.20','41','Bearish','Bearish']
-];
-let portfolio=[];
-function showTab(id){document.querySelectorAll('.tab-pane').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav-link').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='chart')drawChart()}
-document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function statusPill(s){return s==='WATCH'?'<span class="pill pill-yellow">WATCH</span>':s==='RISK WARNING'?'<span class="pill pill-red">RISK WARNING</span>':'<span class="pill pill-gray">DATA INCOMPLETE</span>'}
-function renderStocks(rows=demoStocks){$('#scanRows').innerHTML=rows.map(x=>`<tr><td><b>${x.s}</b></td><td>৳${x.p}</td><td>${x.d}</td><td>${x.w}</td><td>${x.r}</td><td>${x.m}</td><td>${x.v}</td><td>${x.o}</td><td><b class="${x.score>=80?'positive':x.score>=65?'blue':'warning'}">${x.score}</b>/100</td><td>${x.e}</td><td>${statusPill(x.status)}</td></tr>`).join('')||'<tr><td colspan="11" class="muted">No matching symbols</td></tr>'}
-function filterRows(){let q=$('#symbolSearch').value.toUpperCase(),e=$('#engineFilter').value,s=$('#statusFilter').value;renderStocks(demoStocks.filter(x=>x.s.includes(q)&&(e==='all'||x.e===e)&&(s==='all'||x.status===s)))}
-function runScan(){$('#scanStatus').textContent='Demo scan complete • no live data';renderStocks();$('#scanCount').textContent='413*';}
-function renderSectors(){$('#sectorRows').innerHTML=sectors.map(x=>`<tr><td>${x[0]}</td><td><b>${x[1]}</b></td><td class="${x[2][0]==='+'?'positive':'negative'}">${x[2]}</td><td class="${x[3][0]==='+'?'positive':'negative'}">${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td><td>${x[6]}</td><td>${x[7]}</td><td>${x[8]}</td><td>${x[9]}</td><td class="${x[10]==='Bullish'?'positive':x[10]==='Bearish'?'negative':'warning'}">${x[10]}</td></tr>`).join('')}
-function renderTop(){$('#topCandidates').innerHTML=demoStocks.slice().sort((a,b)=>b.score-a.score).slice(0,4).map(x=>`<tr><td><b>${x.s}</b></td><td>৳${x.p}</td><td>${x.score}/100</td><td>${x.e}</td><td>${statusPill(x.status)}</td></tr>`).join('')}
-function makeChart(id,labels,sets){const c=document.getElementById(id);if(!c)return; if(c._chart)c._chart.destroy();c._chart=new Chart(c,{type:'line',data:{labels,datasets:sets},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{labels:{color:'#a9bdd5'} }},scales:{x:{ticks:{color:'#8198b5',maxTicksLimit:8},grid:{color:'#203149'}},y:{ticks:{color:'#8198b5'},grid:{color:'#203149'}}}}});}
-let candleChart=null;
-function drawChart(){
- const el=document.getElementById('priceChart'); if(!el || !window.LightweightCharts)return;
- if(candleChart){candleChart.remove();candleChart=null;}
- candleChart=LightweightCharts.createChart(el,{width:el.clientWidth,height:310,layout:{background:{color:'#101d30'},textColor:'#a9bdd5'},grid:{vertLines:{color:'#203149'},horzLines:{color:'#203149'}},rightPriceScale:{borderColor:'#30445e'},timeScale:{borderColor:'#30445e',timeVisible:false}});
- const candles=candleChart.addCandlestickSeries({upColor:'#20d6a2',downColor:'#ff647c',borderUpColor:'#20d6a2',borderDownColor:'#ff647c',wickUpColor:'#20d6a2',wickDownColor:'#ff647c'});
- const data=[];let close=300;
- for(let i=0;i<45;i++){let open=close+(Math.random()-.5)*3;let c=open+(Math.random()-.48)*5;data.push({time:'2026-'+String(10+Math.floor(i/30)).padStart(2,'0')+'-'+String((i%28)+1).padStart(2,'0'),open:+open.toFixed(2),high:+(Math.max(open,c)+Math.random()*2).toFixed(2),low:+(Math.min(open,c)-Math.random()*2).toFixed(2),close:+c.toFixed(2)});close=c;}
- candles.setData(data);
- const ema20=candleChart.addLineSeries({color:'#20d6a2',lineWidth:2,title:'EMA 20'}),ema50=candleChart.addLineSeries({color:'#62a8ff',lineWidth:2,title:'EMA 50'});
- ema20.setData(data.map((d,i)=>({time:d.time,value:+(296+i*.34).toFixed(2)})));
- ema50.setData(data.map((d,i)=>({time:d.time,value:+(294+i*.25).toFixed(2)})));
- [ {price:318.5,color:'#ff647c',title:'R1 Supply'}, {price:326,color:'#ff647c',title:'R2'}, {price:304,color:'#20d6a2',title:'S1 Demand'}, {price:296.5,color:'#20d6a2',title:'S2'} ].forEach(x=>candles.createPriceLine({price:x.price,color:x.color,lineWidth:1,lineStyle:2,axisLabelVisible:true,title:x.title}));
- candleChart.timeScale().fitContent();
- window.addEventListener('resize',()=>{if(candleChart)candleChart.applyOptions({width:el.clientWidth})},{once:true});
+
+let marketData = null;
+let stockQuotes = {};
+let marketCondition = 'Loading';
+let lastUpdate = null;
+
+// ========== CLOCK ==========
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString('en-BD', { hour12: false, timeZone: 'Asia/Dhaka' }) + ' BST';
 }
-function initCharts(){let labs=Array.from({length:24},(_,i)=>'W'+(i+1));makeChart('marketChart',labs,[{label:'DSEX (demo)',data:labs.map((_,i)=>5100+Math.sin(i/2)*30+i*4),borderColor:'#20d6a2',backgroundColor:'#20d6a222',fill:true,tension:.35,pointRadius:0}]);makeChart('dsexChart',labs,[{label:'DSEX (demo)',data:labs.map((_,i)=>5000+Math.sin(i/2)*35+i*7),borderColor:'#62a8ff',tension:.3,pointRadius:0}]);drawChart()}
-function demoRefresh(){runScan();$('#scanCount').textContent='413*';}
-$('#portfolioForm').addEventListener('submit',e=>{e.preventDefault();portfolio.push({s:$('#pSymbol').value.toUpperCase(),q:+$('#pQty').value,c:+$('#pCost').value,p:+$('#pPrice').value,sl:+$('#pStop').value||0});renderPortfolio();e.target.reset()});
-function renderPortfolio(){let el=$('#portfolioRows');if(!portfolio.length){el.innerHTML='<tr><td colspan="8" class="muted">No portfolio items added.</td></tr>';return}el.innerHTML=portfolio.map((x,i)=>{let pl=(x.p-x.c)*x.q,pct=(x.p/x.c-1)*100;return `<tr><td><b>${x.s}</b></td><td>${x.q}</td><td>${x.c.toFixed(2)}</td><td>${x.p.toFixed(2)}</td><td class="${pl>=0?'positive':'negative'}">${pl.toFixed(2)} (${pct.toFixed(2)}%)</td><td>${x.sl||'—'}</td><td>${x.sl&&x.p<=x.sl?'<span class="pill pill-red">STOP ALERT</span>':'<span class="pill pill-green">Normal</span>'}</td><td><button class="btn btn-sm btn-outline-secondary" onclick="portfolio.splice(${i},1);renderPortfolio()">×</button></td></tr>`}).join('')}
-$('#csvFile').addEventListener('change',e=>{if(e.target.files[0])alert('ফাইল নির্বাচন হয়েছে: '+e.target.files[0].name+'। এই UI prototype-এ CSV validation/import pipeline এখনো সক্রিয় নয়।')});
-renderStocks();renderTop();renderSectors();initCharts();
+setInterval(updateClock, 1000);
+updateClock();
+
+// ========== NAV ==========
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.section).classList.add('active');
+  });
+});
+
+// ========== FETCH HELPERS ==========
+async function fetchJSON(url) {
+  try {
+    const res = await fetch(url, { cache: 'no-store' });
+    if (!res.ok) throw new Error(res.status);
+    return await res.json();
+  } catch (e) {
+    console.warn('Fetch failed:', url, e);
+    return null;
+  }
+}
+
+async function fetchQuote(symbol) {
+  const data = await fetchJSON(`${API_BASE}?endpoint=quote&symbol=${symbol}`);
+  if (data && data.ok && data.quote) return { symbol, ...data.quote };
+  return null;
+}
+
+// Simple scoring based on live data
+function calcScore(q) {
+  if (!q) return 40;
+  let score = 50;
+  const chg = q.change_percent || 0;
+  const vol = q.volume || 0;
+  if (chg > 2) score += 18;
+  else if (chg > 1) score += 12;
+  else if (chg > 0.3) score += 8;
+  else if (chg > 0) score += 4;
+  else if (chg > -0.5) score -= 2;
+  else if (chg > -1.5) score -= 8;
+  else score -= 15;
+
+  if (vol > 500000) score += 12;
+  else if (vol > 100000) score += 8;
+  else if (vol > 30000) score += 4;
+
+  if (q.value_mn > 50) score += 8;
+  else if (q.value_mn > 15) score += 4;
+
+  // slight boost for positive open-to-close
+  if (q.close > q.open) score += 3;
+  return Math.max(10, Math.min(98, Math.round(score)));
+}
+
+function getEngines(score, chg, vol) {
+  const engines = [];
+  if (score >= 60 && chg >= 0 && vol > 20000) engines.push('Early');
+  if (score >= 65 && chg > 0.2) engines.push('Trend');
+  if (chg > 1.5 && vol > 50000) engines.push('Breakout');
+  return engines.length ? engines : ['Watch'];
+}
+
+function getStage(score, chg) {
+  if (chg > 1.5 && score >= 70) return 'Breakout Ready';
+  if (score >= 72) return 'Strong Accumulation';
+  if (score >= 58) return 'Early Accumulation';
+  return 'Neutral';
+}
+
+// ========== MAIN REFRESH ==========
+async function refreshAllData() {
+  const btn = document.getElementById('refreshBtn');
+  btn.disabled = true;
+  btn.textContent = '↻ Loading...';
+
+  // Parallel fetch market + quotes
+  const [mktStockchart, mktDSE, ...quotes] = await Promise.all([
+    fetchJSON(`${API_BASE}?endpoint=market`),
+    fetchJSON(DSE_MARKET),
+    ...WATCHLIST.map(s => fetchQuote(s))
+  ]);
+
+  // Prefer DSE official if available, else stockchart
+  if (mktDSE && mktDSE.indices) {
+    marketData = {
+      dsex: mktDSE.indices.find(i => i.key === 'DSEX'),
+      ds30: mktDSE.indices.find(i => i.key === 'DS30'),
+      dses: mktDSE.indices.find(i => i.key === 'DSES'),
+      breadth: mktDSE.breadth,
+      totals: mktDSE.totals,
+      session: mktDSE.session,
+      movers: mktDSE.movers,
+      source: 'dsebd.org'
+    };
+  } else if (mktStockchart && mktStockchart.ok) {
+    marketData = {
+      dsex: { value: mktStockchart.indices.DSEX.close, change: mktStockchart.indices.DSEX.change, percent: mktStockchart.indices.DSEX.change_percent },
+      ds30: { value: mktStockchart.indices.DS30.close, change: mktStockchart.indices.DS30.change, percent: mktStockchart.indices.DS30.change_percent },
+      dses: { value: mktStockchart.indices.DSES.close, change: mktStockchart.indices.DSES.change, percent: mktStockchart.indices.DSES.change_percent },
+      breadth: mktStockchart.breadth,
+      totals: { turnover: mktStockchart.breadth.total_value_mn, volume: mktStockchart.breadth.total_volume, trades: mktStockchart.breadth.total_trades },
+      session: { isOpen: true, phase: 'open' },
+      source: 'stockchartbd'
+    };
+  }
+
+  stockQuotes = {};
+  quotes.forEach(q => { if (q) stockQuotes[q.symbol] = q; });
+
+  lastUpdate = new Date();
+  document.getElementById('lastUpdateText').textContent = 'Last update: ' + lastUpdate.toLocaleTimeString('en-BD', { timeZone: 'Asia/Dhaka' });
+  if (marketData?.session?.date || marketData?.breadth?.date) {
+    document.getElementById('dataDateBadge').textContent = 'Data: ' + (marketData.session?.date || marketData.breadth?.date || 'Today');
+  }
+  document.getElementById('sessionBadge').textContent = marketData?.session?.isOpen ? 'Market OPEN' : 'Market CLOSED';
+
+  renderEverything();
+  btn.disabled = false;
+  btn.textContent = '↻ Refresh';
+}
+
+function renderEverything() {
+  if (!marketData) {
+    document.getElementById('finalCandidates').innerHTML = '<tr><td colspan="7" style="color:var(--accent-red)">Failed to load market data. Check connection or try Refresh.</td></tr>';
+    return;
+  }
+
+  const dsex = marketData.dsex;
+  const dsexVal = dsex.value || dsex.close || 0;
+  const dsexChg = dsex.change || 0;
+  const dsexPct = dsex.percent || dsex.change_percent || 0;
+  const isUp = dsexChg >= 0;
+
+  // Banner
+  document.getElementById('dsexValue').textContent = dsexVal.toLocaleString('en-BD', { maximumFractionDigits: 2 });
+  document.getElementById('dsexValue').className = 'dsex-value ' + (isUp ? 'change-up' : 'change-down');
+  document.getElementById('dsexChange').textContent = `${isUp ? '+' : ''}${dsexChg.toFixed(2)} (${isUp ? '+' : ''}${dsexPct.toFixed(2)}%)`;
+  document.getElementById('dsexChange').className = isUp ? 'change-up' : 'change-down';
+  const vol = marketData.totals?.volume || marketData.breadth?.total_volume || 0;
+  document.getElementById('dsexVolume').textContent = 'Volume: ' + (vol / 1e6).toFixed(1) + ' Cr';
+
+  const adv = marketData.breadth?.advanced || 0;
+  const dec = marketData.breadth?.declined || 0;
+  document.getElementById('advDecBox').innerHTML = `<span class="green">${adv}</span> / <span class="red">${dec}</span>`;
+  const turn = marketData.totals?.turnover || marketData.breadth?.total_value_mn || 0;
+  document.getElementById('turnoverBox').textContent = (turn / 100).toFixed(1) + ' Cr';
+
+  // Market condition
+  let cond = 'Sideways';
+  let conf = 55;
+  if (dsexPct > 0.5 && adv > dec * 1.5) { cond = 'Bullish'; conf = 78; }
+  else if (dsexPct > 0.15 && adv > dec) { cond = 'Weak Bullish'; conf = 65; }
+  else if (dsexPct < -0.5 && dec > adv * 1.5) { cond = 'Bearish'; conf = 25; }
+  else if (dsexPct < -0.15 && dec > adv) { cond = 'Weak Bearish'; conf = 38; }
+  marketCondition = cond;
+  document.getElementById('marketConditionText').textContent = cond + ' Market';
+  document.getElementById('marketCondBox').textContent = cond;
+  document.getElementById('marketCondBox').className = 'stat-value ' + (cond.includes('Bullish') ? 'green' : cond.includes('Bearish') ? 'red' : 'amber');
+  const statusEl = document.getElementById('marketStatus');
+  statusEl.className = 'market-status ' + (cond.includes('Bullish') ? 'bullish' : cond.includes('Bearish') ? 'bearish' : 'sideways');
+
+  // Confidence circle
+  const offset = 326.7 - (326.7 * conf / 100);
+  document.getElementById('confCircle').setAttribute('stroke-dashoffset', offset);
+  document.getElementById('confCircle').setAttribute('stroke', conf >= 65 ? '#10b981' : conf >= 45 ? '#f59e0b' : '#ef4444');
+  document.getElementById('confVal').textContent = conf;
+  document.getElementById('confVal').className = 'val ' + (conf >= 65 ? 'green' : conf >= 45 ? 'amber' : 'red');
+
+  // Risk warning
+  document.getElementById('riskWarning').style.display = cond.includes('Bearish') ? 'flex' : 'none';
+
+  // Build scored list
+  const scored = Object.values(stockQuotes).map(q => {
+    const score = calcScore(q);
+    const engines = getEngines(score, q.change_percent || 0, q.volume || 0);
+    return { ...q, score, engines, stage: getStage(score, q.change_percent || 0) };
+  }).sort((a, b) => b.score - a.score);
+
+  // Final candidates
+  const isBearish = cond.includes('Bearish');
+  document.getElementById('finalCandidates').innerHTML = scored.map(s => {
+    const scoreClass = s.score >= 80 ? 'score-strong' : s.score >= 65 ? 'score-buy' : s.score >= 50 ? 'score-watch' : 'score-avoid';
+    const chgCls = (s.change_percent || 0) >= 0 ? 'change-up' : 'change-down';
+    let action = s.score >= 80 ? '<span class="badge badge-green">Strong BUY</span>' : s.score >= 65 ? '<span class="badge badge-blue">BUY Watch</span>' : '<span class="badge badge-amber">WATCH</span>';
+    if (isBearish && s.score >= 80) action = '<span class="badge badge-amber">Risk Warning</span>';
+    return `<tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price">${(s.close || 0).toFixed(2)}</td>
+      <td class="${chgCls}">${(s.change_percent||0) >= 0 ? '+' : ''}${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+      <td><div class="score-circle ${scoreClass}" style="width:36px;height:36px;font-size:12px">${s.score}</div></td>
+      <td>${s.engines.map(e => `<span class="badge badge-${e==='Trend'?'green':e==='Breakout'?'purple':'blue'}">${e}</span>`).join(' ')}</td>
+      <td>${action}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="7">No quote data</td></tr>';
+
+  document.getElementById('strongBuyCount').textContent = scored.filter(s => s.score >= 80).length;
+  document.getElementById('buyWatchCount').textContent = scored.filter(s => s.score >= 65 && s.score < 80).length;
+  document.getElementById('gainerCount').textContent = scored.filter(s => (s.change_percent||0) > 0).length;
+  document.getElementById('breadthRatio').textContent = dec ? (adv/dec).toFixed(2) : '—';
+  document.getElementById('engine1Count').textContent = scored.filter(s => s.engines.includes('Early')).length + ' Stocks';
+  document.getElementById('engine2Count').textContent = scored.filter(s => s.engines.includes('Trend')).length + ' Stocks';
+  document.getElementById('engine3Count').textContent = scored.filter(s => s.engines.includes('Breakout')).length + ' Stocks';
+
+  // MA Table
+  document.getElementById('maTableBody').innerHTML = scored.map(s => {
+    const bias = (s.change_percent||0) > 0.5 ? 'Bullish' : (s.change_percent||0) < -0.5 ? 'Bearish' : 'Sideways';
+    return `<tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price">${(s.close||0).toFixed(2)}</td>
+      <td class="${(s.change_percent||0)>=0?'change-up':'change-down'}">${(s.change_percent||0)>=0?'+':''}${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+      <td>${(s.value_mn||0).toFixed(2)}</td>
+      <td><span class="badge badge-${bias==='Bullish'?'green':bias==='Bearish'?'red':'amber'}">${bias}</span></td>
+      <td>${s.score>=80?'<span class="badge badge-green">BUY</span>':s.score>=65?'<span class="badge badge-blue">Watch</span>':'—'}</td>
+    </tr>`;
+  }).join('');
+
+  // Accumulation
+  const stages = { 'Early Accumulation': 0, 'Strong Accumulation': 0, 'Breakout Ready': 0 };
+  scored.forEach(s => { if (stages[s.stage] !== undefined) stages[s.stage]++; });
+  document.getElementById('earlyCount').textContent = stages['Early Accumulation'];
+  document.getElementById('strongAccumCount').textContent = stages['Strong Accumulation'];
+  document.getElementById('breakoutReadyCount').textContent = stages['Breakout Ready'];
+  document.getElementById('accumTableBody').innerHTML = scored.filter(s => s.stage !== 'Neutral').map(s => `
+    <tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td><span class="badge badge-${s.stage.includes('Strong')?'green':s.stage.includes('Breakout')?'purple':'blue'}">${s.stage}</span></td>
+      <td class="price">${(s.close||0).toFixed(2)}</td>
+      <td class="${(s.change_percent||0)>=0?'change-up':'change-down'}">${(s.change_percent||0)>=0?'+':''}${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+      <td>${s.score}</td>
+    </tr>`).join('');
+
+  // Holding
+  document.getElementById('holdingList').innerHTML = scored.slice(0, 8).map(s => `
+    <div class="card" style="margin-bottom:12px;padding:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="ticker" style="font-size:15px">${s.symbol}</span>
+        <span class="price">${(s.close||0).toFixed(2)} <span class="${(s.change_percent||0)>=0?'change-up':'change-down'}">(${(s.change_percent||0)>=0?'+':''}${(s.change_percent||0).toFixed(2)}%)</span></span>
+      </div>
+      <div style="font-size:12px;color:var(--text-muted);margin-top:6px">Live price shown. Official shareholding % available on DSE company page (monthly disclosure).</div>
+    </div>`).join('');
+
+  // News / Movers
+  let moversHtml = '';
+  if (marketData.movers?.gainers) {
+    moversHtml += '<h4 style="margin-bottom:10px;font-size:13px;color:var(--text-secondary)">Top Gainers (Live)</h4>';
+    marketData.movers.gainers.slice(0, 6).forEach(g => {
+      moversHtml += `<div class="news-item"><div class="news-title"><span class="ticker">${g.code}</span> <span class="change-up">+${g.percent.toFixed(2)}%</span> → LTP ${g.ltp}</div>
+        <div class="news-meta">High ${g.high} • Low ${g.low} • Open ${g.open}</div></div>`;
+    });
+  }
+  if (marketData.movers?.losers) {
+    moversHtml += '<h4 style="margin:16px 0 10px;font-size:13px;color:var(--text-secondary)">Top Losers (Live)</h4>';
+    marketData.movers.losers.slice(0, 5).forEach(g => {
+      moversHtml += `<div class="news-item"><div class="news-title"><span class="ticker">${g.code}</span> <span class="change-down">${g.percent.toFixed(2)}%</span> → LTP ${g.ltp}</div>
+        <div class="news-meta">High ${g.high} • Low ${g.low}</div></div>`;
+    });
+  }
+  document.getElementById('newsList').innerHTML = moversHtml || '<div class="alert-box alert-info">Movers data not available in this response.</div>';
+
+  // DSEX tech
+  document.getElementById('dsexTechVal').textContent = dsexVal.toFixed(2);
+  document.getElementById('dsexTechVal').className = 'stat-value ' + (isUp ? 'green' : 'red');
+  if (marketData.ds30) {
+    document.getElementById('ds30Val').textContent = (marketData.ds30.value || marketData.ds30.close || 0).toFixed(2);
+  }
+  if (marketData.dses) {
+    document.getElementById('dsesVal').textContent = (marketData.dses.value || marketData.dses.close || 0).toFixed(2);
+  }
+  document.getElementById('breadthTech').textContent = dec ? (adv/dec).toFixed(2) : '—';
+  document.getElementById('overallCond').textContent = cond;
+  document.getElementById('overallCond').className = 'stat-value ' + (cond.includes('Bullish') ? 'green' : cond.includes('Bearish') ? 'red' : 'amber');
+  document.getElementById('sessionPhase').textContent = marketData.session?.phase || (marketData.session?.isOpen ? 'Open' : 'Closed');
+
+  // S/R approx
+  document.getElementById('r2').textContent = (dsexVal * 1.025).toFixed(0);
+  document.getElementById('r1').textContent = (dsexVal * 1.012).toFixed(0);
+  document.getElementById('srCurrent').textContent = dsexVal.toFixed(0);
+  document.getElementById('s1').textContent = (dsexVal * 0.988).toFixed(0);
+  document.getElementById('s2').textContent = (dsexVal * 0.975).toFixed(0);
+
+  // Sector approx
+  const sectorMap = {};
+  const sectorNames = { BATBC: 'Food', GP: 'Telecom', BRACBANK: 'Bank', SQURPHARMA: 'Pharma', OLYMPIC: 'Food', CITYBANK: 'Bank', ISLAMIBANK: 'Bank', BANKASIA: 'Bank', ACI: 'Pharma', RENATA: 'Pharma', MARICO: 'Consumer', BERGERPBL: 'Paint', UPGDCL: 'Power', TITASGAS: 'Gas', BXPHARMA: 'Pharma' };
+  scored.forEach(s => {
+    const sec = sectorNames[s.symbol] || 'Other';
+    if (!sectorMap[sec]) sectorMap[sec] = { count: 0, chgSum: 0 };
+    sectorMap[sec].count++;
+    sectorMap[sec].chgSum += (s.change_percent || 0);
+  });
+  document.getElementById('sectorTableBody').innerHTML = Object.entries(sectorMap).map(([name, d]) => {
+    const avg = d.chgSum / d.count;
+    return `<tr>
+      <td style="font-weight:600">${name}</td>
+      <td>${d.count}</td>
+      <td class="${avg>=0?'change-up':'change-down'}">${avg>=0?'+':''}${avg.toFixed(2)}%</td>
+      <td><span class="badge badge-${avg>0.3?'green':avg<-0.3?'red':'amber'}">${avg>0.3?'Bullish':avg<-0.3?'Bearish':'Neutral'}</span></td>
+    </tr>`;
+  }).join('');
+
+  // SR table
+  document.getElementById('srTableBody').innerHTML = scored.map(s => {
+    const p = s.close || 0;
+    return `<tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price">${p.toFixed(2)}</td>
+      <td class="change-up">${(p*0.94).toFixed(1)}</td>
+      <td class="change-up">${(p*0.97).toFixed(1)}</td>
+      <td class="change-down">${(p*1.03).toFixed(1)}</td>
+      <td class="change-down">${(p*1.06).toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+
+  // Breakout
+  document.getElementById('breakoutTableBody').innerHTML = scored.filter(s => (s.change_percent||0) > 0.8 || s.engines.includes('Breakout')).map(s => `
+    <tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price">${(s.close||0).toFixed(2)}</td>
+      <td class="change-up">+${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+      <td><span class="badge badge-green">${(s.change_percent||0)>1.5?'Valid Breakout':'Momentum'}</span></td>
+    </tr>`).join('') || '<tr><td colspan="5">No strong breakout today</td></tr>';
+
+  // Wyckoff bias
+  document.getElementById('wyckoffTableBody').innerHTML = scored.map(s => {
+    let bias = 'Neutral';
+    if ((s.change_percent||0) > 0.5 && (s.volume||0) > 50000) bias = 'Buying Pressure';
+    else if ((s.change_percent||0) < -0.8) bias = 'Selling Pressure';
+    else if ((s.volume||0) > 100000 && Math.abs(s.change_percent||0) < 0.4) bias = 'Accumulation?';
+    return `<tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price">${(s.close||0).toFixed(2)}</td>
+      <td class="${(s.change_percent||0)>=0?'change-up':'change-down'}">${(s.change_percent||0)>=0?'+':''}${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+      <td><span class="badge badge-${bias.includes('Buying')||bias.includes('Accum')?'green':bias.includes('Selling')?'red':'amber'}">${bias}</span></td>
+    </tr>`;
+  }).join('');
+
+  // Entry
+  document.getElementById('entryTableBody').innerHTML = scored.filter(s => s.score >= 65).map(s => {
+    const entry = s.close || 0;
+    const sl = (entry * 0.96).toFixed(2);
+    const t1 = (entry * 1.04).toFixed(2);
+    const t2 = (entry * 1.08).toFixed(2);
+    const rr = ((entry * 0.04) / (entry * 0.04)).toFixed(1);
+    return `<tr>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td class="price change-up">${entry.toFixed(2)}</td>
+      <td class="price change-down">${sl}</td>
+      <td class="price change-up">${t1}</td>
+      <td class="price change-up">${t2}</td>
+      <td><span class="badge badge-green">1:1 – 1:2</span></td>
+    </tr>`;
+  }).join('');
+
+  // Alerts
+  let alerts = [];
+  if (isUp && adv > dec) alerts.push({ type: 'success', icon: '★', text: `<strong>DSEX</strong> positive (+${dsexPct.toFixed(2)}%). Breadth supportive (${adv} adv / ${dec} dec).` });
+  if (!isUp) alerts.push({ type: 'warning', icon: '⚠️', text: `<strong>DSEX</strong> negative (${dsexPct.toFixed(2)}%). Caution on new longs.` });
+  scored.filter(s => s.score >= 80).forEach(s => alerts.push({ type: 'success', icon: '📈', text: `<strong>${s.symbol}</strong> Strong BUY candidate – Score ${s.score}, Change ${(s.change_percent||0).toFixed(2)}%` }));
+  scored.filter(s => (s.change_percent||0) > 2).forEach(s => alerts.push({ type: 'info', icon: '🚀', text: `<strong>${s.symbol}</strong> strong momentum +${(s.change_percent||0).toFixed(2)}%` }));
+  if (marketData.movers?.gainers?.[0]) {
+    const g = marketData.movers.gainers[0];
+    alerts.push({ type: 'info', icon: '🔔', text: `Top gainer: <strong>${g.code}</strong> +${g.percent.toFixed(2)}% (LTP ${g.ltp})` });
+  }
+  document.getElementById('alertList').innerHTML = alerts.map(a => `
+    <div class="alert-box alert-${a.type}"><span style="font-size:16px">${a.icon}</span><div>${a.text}</div></div>`).join('') || '<div class="alert-box alert-info">No active alerts</div>';
+
+  // Portfolio
+  document.getElementById('portfolioTableBody').innerHTML = PORTFOLIO_DEMO.map(p => {
+    const q = stockQuotes[p.ticker];
+    const cur = q ? q.close : p.cost;
+    const pnl = (cur - p.cost) * p.qty;
+    const pct = ((cur - p.cost) / p.cost * 100);
+    return `<tr>
+      <td><span class="ticker">${p.ticker}</span></td>
+      <td>${p.qty}</td>
+      <td class="price">${p.cost.toFixed(2)}</td>
+      <td class="price">${cur.toFixed(2)}</td>
+      <td class="${pnl>=0?'change-up':'change-down'}">৳ ${pnl>=0?'+':''}${pnl.toFixed(0)}</td>
+      <td class="${pct>=0?'change-up':'change-down'}">${pct>=0?'+':''}${pct.toFixed(1)}%</td>
+    </tr>`;
+  }).join('');
+
+  // Scoring table
+  document.getElementById('scoreTableBody').innerHTML = scored.map((s, i) => {
+    const cat = s.score >= 80 ? 'Strong BUY' : s.score >= 65 ? 'BUY Watch' : s.score >= 50 ? 'WATCH' : 'AVOID';
+    const catClass = s.score >= 80 ? 'green' : s.score >= 65 ? 'blue' : s.score >= 50 ? 'amber' : 'red';
+    const scoreClass = s.score >= 80 ? 'score-strong' : s.score >= 65 ? 'score-buy' : s.score >= 50 ? 'score-watch' : 'score-avoid';
+    return `<tr>
+      <td><strong>#${i+1}</strong></td>
+      <td><span class="ticker">${s.symbol}</span></td>
+      <td><div class="score-circle ${scoreClass}" style="width:36px;height:36px;font-size:12px">${s.score}</div></td>
+      <td><span class="badge badge-${catClass}">${cat}</span></td>
+      <td class="price">${(s.close||0).toFixed(2)}</td>
+      <td class="${(s.change_percent||0)>=0?'change-up':'change-down'}">${(s.change_percent||0)>=0?'+':''}${(s.change_percent||0).toFixed(2)}%</td>
+      <td>${(s.volume||0).toLocaleString()}</td>
+    </tr>`;
+  }).join('');
+}
+
+// Auto refresh every 3 minutes
+setInterval(() => {
+  const hour = new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka', hour: 'numeric', hour12: false });
+  if (hour >= 10 && hour < 15) refreshAllData();
+}, 3 * 60 * 1000);
+
+// Initial load
+refreshAllData();
 </script>
-</body></html>
+</body>
+</html>
+￼Enter
